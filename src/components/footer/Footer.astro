@@ -1,0 +1,39 @@
+---
+import FacebookIcon from "../../assets/ikona_facebook.svg";
+import InstagramIcon from "../../assets/ikona_instagram.svg";
+import TiktokIcon from "../../assets/ikona_tiktok.svg";
+import YoutubeIcon from "../../assets/ikona_youtube.svg";
+import Logo from "../../assets/logo_sollux_stopka.svg";
+import Container from "../ui/Container.astro";
+import IconButton from "../ui/IconButton.astro";
+import FooterBottom from "./FooterBottom.astro";
+import FooterLinks from "./FooterLinks.astro";
+
+const socials = [
+  { icon: FacebookIcon, label: "Facebook" },
+  { icon: InstagramIcon, label: "Instagram" },
+  { icon: TiktokIcon, label: "TikTok" },
+  { icon: YoutubeIcon, label: "YouTube" },
+];
+---
+
+<footer data-visual="stopka" class="bg-white">
+  <div class="pt-12 md:pt-24 md:pb-16">
+    <Container class="flex flex-col gap-8 md:gap-12 xl:flex-row xl:justify-between xl:gap-16">
+      <div class="flex w-49.5 shrink-0 flex-col items-center gap-2">
+        <a href="#" aria-label="SOLLUX, strona główna" class="text-ink">
+          <Logo width={160} height={44} aria-hidden="true" />
+        </a>
+        <ul class="flex gap-0.5">
+          {socials.map(({ icon, label }) => (
+            <li class="flex">
+              <IconButton icon={icon} label={label} variant="white" href="#" />
+            </li>
+          ))}
+        </ul>
+      </div>
+      <FooterLinks />
+    </Container>
+  </div>
+  <FooterBottom />
+</footer>

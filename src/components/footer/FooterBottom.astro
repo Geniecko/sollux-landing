@@ -1,0 +1,154 @@
+---
+import { Image } from "astro:assets";
+import dhl from "../../assets/dostawa_dhl.png";
+import dpd from "../../assets/dostawa_dpd.png";
+import gls from "../../assets/dostawa_gls.png";
+import inpost from "../../assets/dostawa_inpost.png";
+import paczkaWRuchu from "../../assets/dostawa_paczka_w_ruchu.png";
+import pocztaPolska from "../../assets/dostawa_poczta_polska.png";
+import flagDe from "../../assets/flaga_de.svg";
+import flagEs from "../../assets/flaga_es.svg";
+import flagFr from "../../assets/flaga_fr.svg";
+import flagGb from "../../assets/flaga_gb.svg";
+import flagNl from "../../assets/flaga_nl.svg";
+import flagPl from "../../assets/flaga_pl.svg";
+import flagRo from "../../assets/flaga_ro.svg";
+import flagSe from "../../assets/flaga_se.svg";
+import idomods from "../../assets/logo_idomods.svg";
+import idosell from "../../assets/logo_idosell.svg";
+import firmaGodnaZaufania from "../../assets/nagroda_firma_godna_zaufania.jpg";
+import gazeleBiznesu from "../../assets/nagroda_gazele_biznesu.jpg";
+import orlyOswietlenia from "../../assets/nagroda_orly_oswietlenia.jpg";
+import polskaGwarancjaJakosci from "../../assets/nagroda_polska_gwarancja_jakosci.jpg";
+import rzetelnaFirma from "../../assets/nagroda_rzetelna_firma.jpg";
+import solidnaFirma from "../../assets/nagroda_solidna_firma.jpg";
+import mastercard from "../../assets/platnosc_mastercard.png";
+import paypal from "../../assets/platnosc_paypal.png";
+import payu from "../../assets/platnosc_payu.png";
+import visa from "../../assets/platnosc_visa.png";
+import Container from "../ui/Container.astro";
+
+const payments = [
+  { src: visa, alt: "VISA" },
+  { src: mastercard, alt: "Mastercard" },
+  { src: payu, alt: "PayU" },
+  { src: paypal, alt: "PayPal" },
+  { src: inpost, alt: "InPost" },
+  { src: dpd, alt: "DPD" },
+  { src: paczkaWRuchu, alt: "Paczka w Ruchu" },
+  { src: dhl, alt: "DHL" },
+  { src: gls, alt: "GLS" },
+  { src: pocztaPolska, alt: "Poczta Polska" },
+];
+
+const awards = [
+  { src: rzetelnaFirma, alt: "Rzetelna Firma", width: 96, height: 44 },
+  { src: orlyOswietlenia, alt: "Orły Oświetlenia", width: 96, height: 43 },
+  { src: gazeleBiznesu, alt: "Gazele Biznesu", width: 94, height: 43 },
+  { src: solidnaFirma, alt: "Solidna Firma", width: 96, height: 43 },
+  {
+    src: polskaGwarancjaJakosci,
+    alt: "Polska Gwarancja Jakości",
+    width: 96,
+    height: 43,
+  },
+  {
+    src: firmaGodnaZaufania,
+    alt: "Firma Godna Zaufania",
+    width: 51,
+    height: 42,
+  },
+];
+
+const shops = [
+  { src: flagPl, alt: "Polska" },
+  { src: flagDe, alt: "Niemcy" },
+  { src: flagEs, alt: "Hiszpania" },
+  { src: flagRo, alt: "Rumunia" },
+  { src: flagFr, alt: "Francja" },
+  { src: flagGb, alt: "Wielka Brytania" },
+  { src: flagNl, alt: "Holandia" },
+  { src: flagSe, alt: "Szwecja" },
+];
+---
+
+<div class="pb-4">
+  <Container>
+    <div class="grid border-t border-line lg:grid-cols-3 lg:gap-8">
+      <div class="flex flex-col gap-6 py-8 lg:border-r lg:border-line lg:pr-8">
+        <h2 class="text-label">Płatności i dostawy</h2>
+        <ul class="flex max-w-79.25 flex-wrap gap-2">
+          {payments.map(({ src, alt }) => (
+            <li class="flex h-9 w-14.25 items-center justify-center overflow-hidden rounded-sm">
+              <Image
+                src={src}
+                alt={alt}
+                width={43}
+                height={24}
+                densities={[1, 2]}
+                class="h-6 w-10.75 object-cover grayscale"
+              />
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="flex flex-col gap-6 border-line py-8 max-lg:border-t lg:border-r lg:px-8">
+        <h2 class="text-label">Nagrody</h2>
+        <ul class="flex max-w-73.5 flex-wrap gap-0.75">
+          {awards.map(({ src, alt, width, height }) => (
+            <li>
+              <Image
+                src={src}
+                alt={alt}
+                width={width}
+                height={height}
+                densities={[1, 2]}
+                class="object-cover grayscale"
+              />
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="flex flex-col gap-6 border-line py-8 max-lg:border-t lg:px-8">
+        <h2 class="text-label">Nasze sklepy</h2>
+        <ul class="flex flex-wrap gap-2">
+          {shops.map(({ src, alt }) => (
+            <li class="flex">
+              <a href="#" class="rounded-full">
+                <Image src={src} alt={alt} width={32} height={32} />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </Container>
+</div>
+
+<div class="py-8">
+  <Container class="flex flex-col gap-2">
+    <div class="flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
+      <p class="text-fine">
+        W sklepie prezentujemy ceny brutto (z VAT). Stawki VAT dla konsumentów z
+        kraju: Polska.
+      </p>
+      <span aria-hidden="true" class="h-px flex-1 bg-line max-lg:hidden"></span>
+      <div class="flex gap-2">
+        <Image src={idomods} alt="Design & Code: IdoMods" />
+        <Image src={idosell} alt="Powered by IdoSell" />
+      </div>
+    </div>
+    <address class="text-fine flex flex-wrap gap-x-6 gap-y-2 not-italic">
+      <span>NIP: 6070082443</span>
+      <span class="flex gap-4">
+        <a href="tel:+48668806323">+48 668 806 323</a>
+        <span>(Pn - Pt 7:00 - 15:00)</span>
+      </span>
+      <a href="mailto:sklep@sollux.pl">sklep@sollux.pl</a>
+      <span>Sollux Lighting Sp. z o.o.</span>
+      <span>Władysława Łokietka 35, 64-840 Budzyń (POLSKA)</span>
+    </address>
+  </Container>
+</div>
