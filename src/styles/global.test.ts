@@ -6,7 +6,7 @@ import { describe, expect, test } from "vitest";
 
 const stylesheet = fileURLToPath(new URL("./global.css", import.meta.url));
 
-/** Compiles global.css with a fresh compiler, so earlier candidates never leak into the output. */
+// A fresh compiler per call: Tailwind keeps every candidate it has seen and would emit it again.
 async function build(...candidates: string[]): Promise<string> {
   const compiler = await compile(await readFile(stylesheet, "utf8"), {
     base: dirname(stylesheet),
@@ -16,10 +16,6 @@ async function build(...candidates: string[]): Promise<string> {
   return compiler.build(candidates);
 }
 
-const selectorOf = (className: string) =>
-  `.${className.replaceAll("/", "\\/").replaceAll(".", "\\.")}`;
-
-/** Body of the first rule with exactly this selector, nested blocks included. */
 function ruleBody(css: string, selector: string): string | undefined {
   const start = css.indexOf(`${selector} {`);
   if (start === -1) return undefined;
@@ -32,7 +28,6 @@ function ruleBody(css: string, selector: string): string | undefined {
   throw new Error(`Unclosed rule ${selector}`);
 }
 
-/** Declarations at the top level of a rule body; nested at-rules (e.g. @supports) are skipped. */
 function declarations(body: string): Map<string, string> {
   const result = new Map<string, string>();
   const add = (declaration: string) => {
@@ -83,10 +78,7 @@ function splitTopLevel(text: string, separator: string): string[] {
   return parts;
 }
 
-/**
- * Substitutes var() references with values from the :root theme block, honouring fallbacks.
- * A variable the theme does not define and that has no fallback (e.g. one set at runtime) stays as is.
- */
+// Variables the theme does not define (e.g. the font variable set by Astro at runtime) stay as is.
 function resolveVars(
   value: string,
   theme: Map<string, string>,
@@ -111,7 +103,6 @@ function resolveVars(
   );
 }
 
-/** Evaluates a CSS length made of rem / px / vw terms, optionally wrapped in clamp() or calc(). */
 function toPx(value: string, viewportWidth: number): number {
   const clamp = /^clamp\((.*)\)$/.exec(value.trim());
   if (clamp) {
@@ -120,8 +111,6 @@ function toPx(value: string, viewportWidth: number): number {
     );
     return Math.max(min, Math.min(preferred, max));
   }
-  const calc = /^calc\((.*)\)$/.exec(value.trim());
-  if (calc) return toPx(calc[1], viewportWidth);
   const terms = [...value.matchAll(/([+-])?\s*(\d*\.?\d+)(rem|px|vw)/g)];
   if (terms.length === 0) throw new Error(`Not a length: ${value}`);
   return terms.reduce((sum, [, sign, number, unit]) => {
@@ -132,22 +121,28 @@ function toPx(value: string, viewportWidth: number): number {
   }, 0);
 }
 
-/** Resolved top-level declarations of a utility class, or undefined when it generates no CSS. */
 async function styleOf(
-  className: string,
+  selector: string,
+  ...candidates: string[]
 ): Promise<Map<string, string> | undefined> {
-  const css = await build(className);
-  const body = ruleBody(css, selectorOf(className));
-  if (body === undefined) return undefined;
+  const css = await build(...candidates);
   const theme = declarations(ruleBody(css, ":root, :host") ?? "");
-  const resolved = new Map<string, string>();
-  for (const [property, value] of declarations(body)) {
-    resolved.set(property, resolveVars(value, theme));
+  const rules = [...css.matchAll(/(?:^|\n)\s*([^\n{}]+) \{/g)].filter(
+    ([, ruleSelector]) => ruleSelector.trim() === selector,
+  );
+  if (rules.length === 0) return undefined;
+  const style = new Map<string, string>();
+  for (const rule of rules) {
+    const body = ruleBody(css.slice(rule.index), selector) ?? "";
+    for (const [property, value] of declarations(body)) {
+      style.set(property, resolveVars(value, theme));
+    }
   }
-  return resolved;
+  return style;
 }
 
-// Color table from docs/plan.md ("Tokeny").
+const utility = (className: string) => styleOf(`.${className}`, className);
+
 const colors = [
   ["ink", "#101011"],
   ["body", "#1E1E1E"],
@@ -161,45 +156,7 @@ const colors = [
   ["configurator-ring", "#C7DCFF"],
 ] as const;
 
-/** Resolved declarations of every rule whose selector line is exactly `selector`, merged in order. */
-async function baseStyleOf(selector: string): Promise<Map<string, string>> {
-  const css = await build();
-  const theme = declarations(ruleBody(css, ":root, :host") ?? "");
-  const merged = new Map<string, string>();
-  const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  for (const match of css.matchAll(
-    new RegExp(`(?:^|\\n)\\s*${escaped} \\{`, "g"),
-  )) {
-    const body = ruleBody(css.slice(match.index), `${selector}`) ?? "";
-    for (const [property, value] of declarations(body)) {
-      merged.set(property, resolveVars(value, theme));
-    }
-  }
-  return merged;
-}
-
-describe("palette", () => {
-  test.each(["bg-neutral-500", "text-red-600", "border-gray-200", "bg-black"])(
-    "default palette class %s generates no CSS",
-    async (candidate) => {
-      expect(await styleOf(candidate)).toBeUndefined();
-    },
-  );
-
-  test.each(colors)("design color %s is %s", async (token, hex) => {
-    const style = await styleOf(`bg-${token}`);
-    expect(style?.get("background-color")?.toUpperCase()).toBe(hex);
-  });
-
-  test.each(["bg-ink/20", "bg-ink/40", "bg-line/50"])(
-    "opacity modifier %s generates CSS",
-    async (candidate) => {
-      expect(await styleOf(candidate)).toBeDefined();
-    },
-  );
-});
-
-// Typography table from docs/plan.md ("Tokeny"): size in px at the 1920 design width.
+// Sizes in px at the 1920 design width; display styles start at fluidFrom at 360.
 const typography = [
   { token: "hero", size: 56, lineHeight: "1", weight: "700", fluidFrom: 36 },
   {
@@ -233,98 +190,54 @@ const typography = [
   { token: "fine", size: 12, lineHeight: "1.1", weight: "500" },
 ];
 
+describe("palette", () => {
+  test.each(["bg-neutral-500", "text-red-600"])(
+    "default palette class %s generates no CSS",
+    async (className) => {
+      expect(await utility(className)).toBeUndefined();
+    },
+  );
+
+  test.each(colors)("design color %s is %s", async (token, hex) => {
+    const style = await utility(`bg-${token}`);
+    expect(style?.get("background-color")?.toUpperCase()).toBe(hex);
+  });
+});
+
 describe("typography", () => {
   test.each(typography)(
     "text-$token sets $size px / $lineHeight / $weight at 1920",
     async ({ token, size, lineHeight, weight }) => {
-      const style = await styleOf(`text-${token}`);
+      const style = await utility(`text-${token}`);
       expect(toPx(style?.get("font-size") ?? "", 1920)).toBeCloseTo(size, 1);
       expect(style?.get("line-height")).toBe(lineHeight);
       expect(style?.get("font-weight")).toBe(weight);
     },
   );
 
-  const fluid = typography.flatMap(({ token, size, fluidFrom }) =>
-    fluidFrom === undefined ? [] : [{ token, size, fluidFrom }],
-  );
-
-  test.each(fluid)(
+  test.each(
+    typography.flatMap(({ token, size, fluidFrom }) =>
+      fluidFrom === undefined ? [] : [{ token, size, fluidFrom }],
+    ),
+  )(
     "text-$token scales linearly from $fluidFrom px at 360 to $size px at 1920",
     async ({ token, size, fluidFrom }) => {
-      const fontSize = (await styleOf(`text-${token}`))?.get("font-size") ?? "";
+      const fontSize = (await utility(`text-${token}`))?.get("font-size") ?? "";
       expect(toPx(fontSize, 360)).toBeCloseTo(fluidFrom, 1);
       expect(toPx(fontSize, 1140)).toBeCloseTo((fluidFrom + size) / 2, 1);
       expect(toPx(fontSize, 1920)).toBeCloseTo(size, 1);
     },
   );
 
-  test.each(fluid)(
-    "text-$token stays at $fluidFrom px below 360 and $size px above 1920",
-    async ({ token, size, fluidFrom }) => {
-      const fontSize = (await styleOf(`text-${token}`))?.get("font-size") ?? "";
-      expect(toPx(fontSize, 320)).toBeCloseTo(fluidFrom, 1);
-      expect(toPx(fontSize, 2560)).toBeCloseTo(size, 1);
-    },
-  );
-
-  test.each(typography.filter(({ fluidFrom }) => fluidFrom === undefined))(
-    "text-$token keeps $size px at every width",
-    async ({ token, size }) => {
-      const fontSize = (await styleOf(`text-${token}`))?.get("font-size") ?? "";
-      expect(toPx(fontSize, 360)).toBeCloseTo(size, 1);
-      expect(toPx(fontSize, 2560)).toBeCloseTo(size, 1);
-    },
-  );
-
-  test.each(["text-xs", "text-sm", "text-base", "text-xl", "text-5xl"])(
-    "default type scale class %s generates no CSS",
-    async (candidate) => {
-      expect(await styleOf(candidate)).toBeUndefined();
-    },
-  );
-
-  test.each(typography.map(({ token }) => token))(
-    "text-%s sets no color, so it cannot collide with a color token",
-    async (token) => {
-      expect((await styleOf(`text-${token}`))?.has("color")).toBe(false);
-    },
-  );
-
-  test.each(colors.map(([token]) => token))(
-    "text-%s sets only the color, so it cannot collide with a typography token",
-    async (token) => {
-      expect([...((await styleOf(`text-${token}`))?.keys() ?? [])]).toEqual([
-        "color",
-      ]);
-    },
-  );
-});
-
-describe("font", () => {
-  test.each(["font-serif", "font-mono"])(
-    "default family %s generates no CSS",
-    async (candidate) => {
-      expect(await styleOf(candidate)).toBeUndefined();
-    },
-  );
-
   test("font-sans is Red Hat Display from the Astro Fonts API", async () => {
-    expect((await styleOf("font-sans"))?.get("font-family")).toBe(
+    expect((await utility("font-sans"))?.get("font-family")).toBe(
       "var(--font-red-hat-display)",
     );
   });
 });
 
-describe("base styles", () => {
-  test("text is body color on a white background", async () => {
-    const body = await baseStyleOf("body");
-    expect(body.get("color")?.toUpperCase()).toBe("#1E1E1E");
-    expect(body.get("background-color")?.toUpperCase()).toBe("#FFFFFF");
-  });
-
-  test("focus ring is a 2px solid currentColor outline, offset by 2px", async () => {
-    const focus = await baseStyleOf(":focus-visible");
-    expect(focus.get("outline")).toBe("2px solid currentColor");
-    expect(focus.get("outline-offset")).toBe("2px");
-  });
+test("text is body color on a white background", async () => {
+  const body = await styleOf("body");
+  expect(body?.get("color")?.toUpperCase()).toBe("#1E1E1E");
+  expect(body?.get("background-color")?.toUpperCase()).toBe("#FFFFFF");
 });

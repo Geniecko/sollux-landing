@@ -6,7 +6,9 @@ type Props = HTMLAttributes<"div">;
 const { class: className, ...attrs } = Astro.props;
 ---
 
-<!-- Content area of a Sekcja: at most 1600 px of content (max-w-400) plus 16 px of side padding. -->
-<div class:list={["mx-auto box-content max-w-400 px-4", className]} {...attrs}>
+<div
+  class:list={["mx-auto box-content max-w-[1600px] px-4", className]}
+  {...attrs}
+>
   <slot />
 </div>

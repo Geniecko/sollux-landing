@@ -1,7 +1,6 @@
 @import "tailwindcss";
 
 @theme {
-  /* Only the design colors exist; the default palette generates no CSS. */
   --color-*: initial;
   --color-ink: #101011;
   --color-body: #1e1e1e;
@@ -14,16 +13,10 @@
   --color-tile-smart: #e8e4df;
   --color-configurator-ring: #c7dcff;
 
-  /* Red Hat Display is self-hosted through the Astro Fonts API (astro.config.mjs, <Font /> in Layout). */
   --font-*: initial;
   --font-sans: var(--font-red-hat-display);
 
-  /*
-   * Typography: one class sets size, line height and weight. Color is set separately.
-   * Display styles scale linearly between the 360 and 1920 viewport widths:
-   * clamp(min, min - slope * 360px + slope * 100vw, max), slope = (max - min) / 1560px.
-   * The default type scale (text-sm, text-xl...) is removed: every text style comes from the design.
-   */
+  /* Fluid from 360 to 1920: clamp(min, min - slope * 360px + slope * 100vw, max), slope = (max - min) / 1560px. */
   --text-*: initial;
   --text-hero: clamp(2.25rem, 1.9615rem + 1.2821vw, 3.5rem);
   --text-hero--line-height: 1;

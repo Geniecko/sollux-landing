@@ -1,12 +1,3 @@
-/**
- * Compares Sekcje of the built page with the Figma renders in docs/design/render/.
- *
- *   npm run visual -- [section...] [--url <address>]
- *
- * A Sekcja is marked in markup with `data-visual="<section>"` (keys in SECTIONS below). Without
- * section names every marked Sekcja on the page is compared. Without --url the site is built and
- * served with `astro preview` for the run. Screenshots, diffs and percentages go to OUTPUT_DIR.
- */
 import { spawn, spawnSync, type ChildProcess } from "node:child_process";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
@@ -17,10 +8,8 @@ import { chromium } from "playwright";
 
 const { PNG } = pngjs;
 
-/** Section key (value of data-visual) → render file in docs/design/render/. */
 const SECTIONS: Record<string, string> = {
   hero: "sekcja_01_hero.png",
-  // One Sekcja holds both Wartości and Kafelki, and so does its render.
   "wartosci-kafelki": "sekcja_02_wartosci_kafelki.png",
   shader: "sekcja_03_shader.png",
   stopka: "sekcja_04_stopka.png",
@@ -41,10 +30,6 @@ interface Comparison {
   percent: number;
 }
 
-/**
- * Pixel difference over the union of both images. Where the sizes differ, every pixel outside
- * the shared area counts as different and is painted red in the diff.
- */
 function compare(actual: Png, expected: Png): Comparison {
   const width = Math.max(actual.width, expected.width);
   const height = Math.max(actual.height, expected.height);
@@ -127,7 +112,6 @@ async function main() {
     const page = await browser.newPage({
       viewport: VIEWPORT,
       deviceScaleFactor: 1,
-      // The Slider and the shader stand still, so every run captures the same frame.
       reducedMotion: "reduce",
     });
     await page.goto(url, { waitUntil: "networkidle" });
@@ -158,12 +142,11 @@ async function main() {
         process.exitCode = 1;
         continue;
       }
-      // Lazy images below the fold must be in the frame too.
+      // Lazy images outside the viewport would otherwise be blank in the screenshot.
       await element.evaluate((root) =>
         Promise.all(
           [...root.querySelectorAll("img")].map(async (image) => {
             image.loading = "eager";
-            // A broken image still leaves the rest of the Sekcja to compare.
             await image.decode().catch(() => {});
           }),
         ),

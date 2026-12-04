@@ -3,10 +3,6 @@ import type { HTMLAttributes, SvgComponent } from "astro/types";
 
 type Variant = "transparent" | "ink-20" | "white";
 
-/**
- * A 48 × 48 round control with a 24 px icon; a link when `href` is given, otherwise a button.
- * The icon is drawn in currentColor, so its color comes from the `color` of this element.
- */
 type Props = { icon: SvgComponent; label: string; variant: Variant } & (
   | (Omit<HTMLAttributes<"a">, "aria-label" | "type"> & { href: string })
   | (Omit<HTMLAttributes<"button">, "aria-label"> & { href?: never })
@@ -21,7 +17,6 @@ const {
   ...attrs
 } = Astro.props;
 const Tag = href === undefined ? "button" : "a";
-// A button never submits a form by accident; an explicit `type` in attrs still wins.
 const elementAttrs =
   href === undefined
     ? { type: "button" as const, ...attrs }

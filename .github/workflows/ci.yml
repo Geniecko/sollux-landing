@@ -22,6 +22,6 @@ jobs:
       - run: npm run lint
       - run: npm run format:check
       - run: npm run check
-      # Needs network access: the Astro Fonts API downloads Red Hat Display from Google at build time.
+      # Needs network: the Astro Fonts API downloads Red Hat Display at build time.
       - run: npm run build
       - run: npm test
