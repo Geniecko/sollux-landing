@@ -3,8 +3,9 @@ import { getViteConfig } from "astro/config";
 
 export default getViteConfig({
   test: {
-    // Astro 6+ renders components through the Container API only in a server environment.
     environment: "node",
-    include: ["src/**/*.test.ts", "tests/unit/**/*.test.ts"],
+    // Tests live next to the code they test (docs/plan.md, "Struktura katalogów").
+    include: ["src/**/*.test.ts"],
+    passWithNoTests: true,
   },
 });
