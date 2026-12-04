@@ -18,7 +18,9 @@ const elementAttrs =
     : { href, ...attrs };
 
 const variants: Record<Variant, string> = {
-  accent: "bg-accent text-body",
+  // Focus ring colors: exception in docs/plan.md ("Dostępność").
+  // Body-colored text would make a currentColor ring vanish on the dark Hero and Sekcja shader.
+  accent: "bg-accent text-body focus-visible:outline-accent",
   // White text would make a currentColor focus ring vanish on light Kafelki.
   ink: "bg-ink text-white focus-visible:outline-ink",
 };
