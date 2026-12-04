@@ -1,0 +1,58 @@
+{"typ":"svg","plik":"src/assets/ikona_strzalka_prawo.svg","wezly":["1:514"],"oryginalny_kolor":"#E7E7E7","uwagi":"slider: następny slajd; tło przycisku w CSS: koło 48px #101011 @20%"}
+{"typ":"svg","plik":"src/assets/ikona_strzalka_lewo.svg","wezly":["1:517"],"oryginalny_kolor":"#E7E7E7","uwagi":"slider: poprzedni slajd; tło jak wyżej"}
+{"typ":"svg","plik":"src/assets/ikona_gwiazdka.svg","wezly":["1:527"],"uwagi":"Trustmate, gradient pomarańczowy (kolory oryginalne)"}
+{"typ":"svg","plik":"src/assets/logo_sollux.svg","wezly":["1:536"],"oryginalny_kolor":"white","uwagi":"logo w nawigacji 150x48"}
+{"typ":"svg","plik":"src/assets/ikona_strzalka_dol.svg","wezly":["1:548","1:553","1:558"],"oryginalny_kolor":"white","uwagi":"chevron przy linkach menu 16x16"}
+{"typ":"svg","plik":"src/assets/ikona_szukaj.svg","wezly":["1:572"],"oryginalny_kolor":"white","uwagi":"wyszukiwarka 20x20"}
+{"typ":"svg","plik":"src/assets/ikona_konfigurator.svg","wezly":["1:576"],"oryginalny_kolor":"white","uwagi":"kostka 3D przy \"Stwórz swoją lampę\" 20x20"}
+{"typ":"svg","plik":"src/assets/ikona_konto.svg","wezly":["1:579"],"oryginalny_kolor":"white","uwagi":"konto; w Figmie przycisk 48x48 bez tła"}
+{"typ":"svg","plik":"src/assets/ikona_koszyk.svg","wezly":["1:585"],"oryginalny_kolor":"white","uwagi":"koszyk; przycisk 48x48 bez tła, ikona 24x24 w środku"}
+{"typ":"svg","plik":"src/assets/ikona_zwroty.svg","wezly":["1:597"],"oryginalny_kolor":"#101011","uwagi":"sekcja wartości 32x32"}
+{"typ":"svg","plik":"src/assets/ikona_gwarancja.svg","wezly":["1:603"],"oryginalny_kolor":"#101011","uwagi":"sekcja wartości 32x32"}
+{"typ":"svg","plik":"src/assets/ikona_dostawa.svg","wezly":["1:609"],"oryginalny_kolor":"#101011","uwagi":"sekcja wartości 32x32"}
+{"typ":"svg","plik":"src/assets/ikona_polskie_produkty.svg","wezly":["1:615"],"oryginalny_kolor":"#101011","uwagi":"sekcja wartości 32x32"}
+{"typ":"svg","plik":"src/assets/ikona_oficjalny_sklep.svg","wezly":["1:626"],"oryginalny_kolor":"#101011","uwagi":"sekcja wartości 32x32"}
+{"typ":"svg","plik":"src/assets/logo_sollux_stopka.svg","wezly":["1:712"],"oryginalny_kolor":"#101011","uwagi":"logo w stopce 160x44 (z wewnętrznym marginesem 12px)"}
+{"typ":"svg","plik":"src/assets/ikona_facebook.svg","wezly":["1:721"],"oryginalny_kolor":"#1E1E1E","uwagi":"stopka; w Figmie przycisk 48x48 z białym kołem, ikona 24x24"}
+{"typ":"svg","plik":"src/assets/ikona_instagram.svg","wezly":["1:724"],"oryginalny_kolor":"#1E1E1E","uwagi":"stopka; w Figmie przycisk 48x48 z białym kołem, ikona 24x24"}
+{"typ":"svg","plik":"src/assets/ikona_tiktok.svg","wezly":["1:727"],"oryginalny_kolor":"#1E1E1E","uwagi":"stopka; w Figmie przycisk 48x48 z białym kołem, ikona 24x24"}
+{"typ":"svg","plik":"src/assets/ikona_youtube.svg","wezly":["1:734"],"oryginalny_kolor":"#1E1E1E","uwagi":"stopka; w Figmie przycisk 48x48 z białym kołem, ikona 24x24"}
+{"typ":"svg","plik":"src/assets/flaga_pl.svg","wezly":["1:881"],"uwagi":"stopka \"Nasze sklepy\", 32x32 (flaga 24x24 w kole)"}
+{"typ":"svg","plik":"src/assets/flaga_de.svg","wezly":["1:886"],"uwagi":"stopka \"Nasze sklepy\", 32x32 (flaga 24x24 w kole)"}
+{"typ":"svg","plik":"src/assets/flaga_es.svg","wezly":["1:892"],"uwagi":"stopka \"Nasze sklepy\", 32x32 (flaga 24x24 w kole)"}
+{"typ":"svg","plik":"src/assets/flaga_ro.svg","wezly":["1:900"],"uwagi":"stopka \"Nasze sklepy\", 32x32 (flaga 24x24 w kole)"}
+{"typ":"svg","plik":"src/assets/flaga_fr.svg","wezly":["1:906"],"uwagi":"stopka \"Nasze sklepy\", 32x32 (flaga 24x24 w kole)"}
+{"typ":"svg","plik":"src/assets/flaga_gb.svg","wezly":["1:912"],"uwagi":"stopka \"Nasze sklepy\", 32x32 (flaga 24x24 w kole)"}
+{"typ":"svg","plik":"src/assets/flaga_nl.svg","wezly":["1:932"],"uwagi":"stopka \"Nasze sklepy\", 32x32 (flaga 24x24 w kole)"}
+{"typ":"svg","plik":"src/assets/flaga_se.svg","wezly":["1:938"],"uwagi":"stopka \"Nasze sklepy\", 32x32 (flaga 24x24 w kole)"}
+{"typ":"svg","plik":"src/assets/logo_idosell.svg","wezly":["1:967"],"uwagi":"stopka, badge 66x36"}
+{"typ":"svg","plik":"src/assets/logo_idomods.svg","wezly":["1:952"],"uwagi":"stopka, badge 98x36 (z download_assets, pełna precyzja)"}
+{"typ":"svg","plik":"src/assets/kafelek_konfigurator_pierscien.svg","wezly":["1:644"],"uwagi":"pierścień #C7DCFF (Ellipse 20) pod kropkami kolorów"}
+{"typ":"svg","plik":"src/assets/kafelek_smart_maska_ekranu1.svg","wezly":["1:687"],"uwagi":"kształt ekranu telefonu 1 (maska luminancji), 205.9x264.4; grupa w Figmie obrócona o 180°"}
+{"typ":"svg","plik":"src/assets/kafelek_smart_maska_ekranu2.svg","wezly":["1:695","1:698"],"uwagi":"kształt ekranu telefonu 2 (maska), 343.6x441.2"}
+{"typ":"obraz","plik":"docs/design/reference/hero_baner1_oryginal.jpg","wezly":["1:506"],"rozmiar":[2752,1536],"hash":"eb4e2d8a450ba56237dc5eaa9407d738c5796767"}
+{"typ":"obraz","plik":"src/assets/kafelek_thoro.png","wezly":["1:633"],"rozmiar":[1080,1080],"hash":"bcb4c19edf1048c5677699bf8adfa6138e84e564"}
+{"typ":"obraz","plik":"src/assets/kafelek_konfigurator_macbook.png","wezly":["1:661"],"rozmiar":[3000,2250],"hash":"16cebae36321a7ff3c99a7af415ed6c8474734b0"}
+{"typ":"obraz","plik":null,"wezly":["1:672"],"rozmiar":[4000,3000],"hash":"fb0d7a45167c91bf3f105e28b4a11a9c42df8adf","uwagi":"Ukryty fill (visible=false), pominięty."}
+{"typ":"obraz","plik":"src/assets/kafelek_katalog_ipad.png","wezly":["1:672"],"rozmiar":[4000,3000],"hash":"eaff2296bd0a4982c6905556d3602c5c639516dd"}
+{"typ":"obraz","plik":"src/assets/kafelek_smart_telefon.png","wezly":["1:683","1:693"],"rozmiar":[969,1230],"hash":"887212d562ef4be855cdfc3833a070e4c04a5107"}
+{"typ":"obraz","plik":"src/assets/kafelek_smart_ekran1.png","wezly":["1:689"],"rozmiar":[1880,2323],"hash":"c0ad437e1db8f69607a16142b16e4038d6783298"}
+{"typ":"obraz","plik":"src/assets/kafelek_smart_ekran2.png","wezly":["1:699"],"rozmiar":[1880,2323],"hash":"0f56159c4f85e6d6735763670dbe40f7c98f8be5"}
+{"typ":"obraz","plik":null,"wezly":["1:707"],"rozmiar":[2560,1305],"hash":"52f3771ced9ee22a43b81f20e37545fa96511aa3","uwagi":"Nie pobrano (limit 20 obrazów w download_assets). Obraz jest w renderze 1:1, patrz docs/design/render/sekcja_03_shader.png. Ma wtopiony tekst i przycisk."}
+{"typ":"obraz","plik":"src/assets/platnosc_visa.png","wezly":["1:841"],"rozmiar":[114,64],"hash":"2a61b623417f4dcfc78ef5452e7416bcd9c683e7"}
+{"typ":"obraz","plik":"src/assets/platnosc_mastercard.png","wezly":["1:844"],"rozmiar":[114,64],"hash":"1b9a0e54cb80d29bf8d7f710d2f5ada5cd5e77be"}
+{"typ":"obraz","plik":"src/assets/platnosc_payu.png","wezly":["1:847"],"rozmiar":[114,64],"hash":"9dafb95f58fc724f94e19eadb093a5aff09fa865"}
+{"typ":"obraz","plik":"src/assets/platnosc_paypal.png","wezly":["1:850"],"rozmiar":[114,64],"hash":"dffcd089b076e9e849309bda3c96d4e2a4e515d7"}
+{"typ":"obraz","plik":"src/assets/dostawa_inpost.png","wezly":["1:853"],"rozmiar":[114,64],"hash":"1c599adc9dda5e9c9436f50d853739e2f123ddcd"}
+{"typ":"obraz","plik":"src/assets/dostawa_dpd.png","wezly":["1:856"],"rozmiar":[114,64],"hash":"ff29512c03c31d89b610b8d5847e9ab35069f88b"}
+{"typ":"obraz","plik":"src/assets/dostawa_paczka_w_ruchu.png","wezly":["1:859"],"rozmiar":[114,64],"hash":"0da1021ccd840789a10b6115d0a9553db194c0c2"}
+{"typ":"obraz","plik":"src/assets/dostawa_dhl.png","wezly":["1:862"],"rozmiar":[114,64],"hash":"80e9f30976d4f800642367d725f108e1228dd230"}
+{"typ":"obraz","plik":"src/assets/dostawa_gls.png","wezly":["1:865"],"rozmiar":[114,64],"hash":"f76b826595206c6dd04c595fe19a62fb68890554"}
+{"typ":"obraz","plik":"src/assets/dostawa_poczta_polska.png","wezly":["1:868"],"rozmiar":[114,64],"hash":"19039d9288fcf40c88daa99cf7860913ed8d835b"}
+{"typ":"obraz","plik":"src/assets/nagroda_rzetelna_firma.jpg","wezly":["1:872"],"rozmiar":[148,69],"hash":"f6bc5a3a9d04705c24e38c32218ce11e44ff3749"}
+{"typ":"obraz","plik":"src/assets/nagroda_orly_oswietlenia.jpg","wezly":["1:873"],"rozmiar":[145,66],"hash":"684d8d783f512c21e2b4e9047e71f67a62652787"}
+{"typ":"obraz","plik":"src/assets/nagroda_gazele_biznesu.jpg","wezly":["1:874"],"rozmiar":[145,66],"hash":"506ee65e652cfaa5e44b5530c1ef9b073283ebc8"}
+{"typ":"obraz","plik":"src/assets/nagroda_solidna_firma.jpg","wezly":["1:875"],"rozmiar":[145,66],"hash":"3c49cd22be1cdf4d225aff7ab3164f61ce3f34d6"}
+{"typ":"obraz","plik":"src/assets/nagroda_polska_gwarancja_jakosci.jpg","wezly":["1:876"],"rozmiar":[145,66],"hash":"841ba6c735a17f6d821463c172c0b47e9c67e3f3"}
+{"typ":"obraz","plik":"src/assets/nagroda_firma_godna_zaufania.jpg","wezly":["1:877"],"rozmiar":[79,66],"hash":"6c3d09e26c8056557fb24bff085fef6607da1fe8"}
+{"typ":"obraz","plik":null,"wezly":["1:899"],"rozmiar":[512,512],"hash":"839bed3acd4b64e5b0b657017ed20a6ca7e5904d","uwagi":"Ukryta warstwa \"photo\" w fladze ES, pominięta (flaga jest wektorem)."}

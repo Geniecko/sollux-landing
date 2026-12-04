@@ -1,0 +1,54 @@
+{"d":1,"p":"1:505","i":"1:506","t":"F","n":"HERO Baner","b":[0,0,1920,1080],"fill":"obraz docs/design/reference/hero_baner1_oryginal.jpg (cover)","clip":1,"al":{"m":"H","p":[0,16,0,16],"g":0,"ja":"CENTER","ia":"CENTER"},"sz":["F","F"],"ex":["PNG:SCALE1"]}
+{"d":2,"p":"1:506","i":"1:507","t":"F","n":"Container","b":[160,361,1600,358],"clip":1,"al":{"m":"V","p":[64,0,64,0],"g":38,"ja":"CENTER","ia":"MIN"},"sz":["F","H"],"grow":1,"mm":{"maxWidth":1600}}
+{"d":3,"p":"1:507","i":"1:508","t":"F","n":"Content","b":[160,425,1600,230],"al":{"m":"V","p":[0,0,0,0],"g":32,"ja":"MIN","ia":"MIN"},"sz":["F","H"]}
+{"d":4,"p":"1:508","i":"1:509","t":"F","n":"Title","b":[160,425,1600,147],"al":{"m":"V","p":[0,0,0,0],"g":16,"ja":"MIN","ia":"MIN"},"sz":["F","H"]}
+{"d":5,"p":"1:509","i":"1:510","t":"T","n":"Bestsellery SOLLUX","b":[160,425,1600,19],"fill":"#FFFFFF","sz":["F","H"],"tx":"Bestsellery SOLLUX","ta":["L","T"],"tar":"HEIGHT","font":"Medium 500 16px/120% #FFFFFF"}
+{"d":5,"p":"1:509","i":"1:511","t":"T","n":"Kolor i forma w nowym świetle","b":[160,460,1600,112],"fill":"#FFFFFF","sz":["F","H"],"tx":"Kolor i forma\nw nowym świetle","ta":["L","T"],"tar":"HEIGHT","font":"Bold 700 56px/100% #FFFFFF"}
+{"d":4,"p":"1:508","i":"1:512","t":"F","n":"Button","b":[160,604,198,51],"rad":100,"fill":"#F2BF25","al":{"m":"H","p":[16,24,16,24],"g":0,"ja":"CENTER","ia":"CENTER"},"sz":["H","H"]}
+{"d":5,"p":"1:512","i":"1:513","t":"T","n":"Sprawdź bestsellery","b":[184,620,150,19],"fill":"#1E1E1E","sz":["H","H"],"tx":"Sprawdź bestsellery","ta":["C","T"],"tar":"WIDTH_AND_HEIGHT","font":"Bold 700 16px/120% #1E1E1E"}
+{"d":2,"p":"1:506","i":"1:514","t":"F","n":"Circle button","b":[1800,516,48,48],"rad":100,"fill":"#101011@0.2","al":{"m":"H","p":[0,0,0,0],"g":8,"ja":"CENTER","ia":"CENTER"},"sz":["F","F"],"abs":1,"asset":"src/assets/ikona_strzalka_prawo.svg"}
+{"d":2,"p":"1:506","i":"1:517","t":"F","n":"Circle button","b":[72,516,48,48],"rad":100,"fill":"#101011@0.2","al":{"m":"H","p":[0,0,0,0],"g":8,"ja":"CENTER","ia":"CENTER"},"sz":["F","F"],"abs":1,"asset":"src/assets/ikona_strzalka_lewo.svg"}
+{"d":2,"p":"1:506","i":"1:520","t":"F","n":"Progress bar","b":[894,1046,132,2],"al":{"m":"H","p":[0,0,0,0],"g":4,"ja":"MIN","ia":"CENTER"},"sz":["H","H"],"abs":1}
+{"d":3,"p":"1:520","i":"1:521","t":"F","n":"Div","b":[894,1046,64,2],"fill":"#F2BF25","clip":1,"al":{"m":"V","p":[0,0,0,0],"g":0,"ja":"MIN","ia":"MIN"},"sz":["F","F"]}
+{"d":3,"p":"1:520","i":"1:522","t":"F","n":"Div","b":[962,1046,64,2],"fill":"#E7E7E7@0.5","clip":1,"al":{"m":"V","p":[0,0,0,0],"g":0,"ja":"MIN","ia":"MIN"},"sz":["F","F"]}
+{"d":2,"p":"1:506","i":"1:524","t":"F","n":"Trustmate badge","b":[1585,1001,263,47],"rad":100,"fill":"#101011@0.4","al":{"m":"H","p":[12,24,12,24],"g":12,"ja":"MIN","ia":"CENTER"},"sz":["H","H"],"abs":1}
+{"d":3,"p":"1:524","i":"1:525","t":"F","n":"Rate","b":[1609,1013,54,23],"al":{"m":"H","p":[0,0,0,0],"g":2,"ja":"MIN","ia":"CENTER"},"sz":["H","H"]}
+{"d":4,"p":"1:525","i":"1:526","t":"T","n":"4.8","b":[1609,1013,32,23],"fill":"#FFFFFF","sz":["H","H"],"tx":"4.8","ta":["L","T"],"tar":"WIDTH_AND_HEIGHT","font":"Bold 700 21px/110% #FFFFFF"}
+{"d":4,"p":"1:525","i":"1:527","t":"F","n":"Frame 12","b":[1643,1014.5,20,20],"clip":1,"sz":["F","F"],"asset":"src/assets/ikona_gwiazdka.svg"}
+{"d":3,"p":"1:524","i":"1:532","t":"T","n":"Uwielbiany przez klientów","b":[1675,1017.5,149,14],"fill":"#FFFFFF","sz":["H","H"],"tx":"Uwielbiany przez klientów","ta":["L","T"],"tar":"WIDTH_AND_HEIGHT","font":"Medium 500 13px/110% #FFFFFF"}
+{"d":2,"p":"1:506","i":"1:533","t":"F","n":"Navbar","b":[0,0,1920,84],"al":{"m":"V","p":[16,16,16,16],"g":0,"ja":"CENTER","ia":"CENTER"},"sz":["F","H"],"abs":1}
+{"d":3,"p":"1:533","i":"1:534","t":"F","n":"Content","b":[160,16,1600,52],"al":{"m":"H","p":[0,0,0,0],"g":64,"ja":"MIN","ia":"CENTER"},"sz":["F","H"],"mm":{"maxWidth":1600}}
+{"d":4,"p":"1:534","i":"1:535","t":"F","n":"Logo + Links","b":[160,18,810,48],"al":{"m":"H","p":[0,0,0,0],"g":64,"ja":"MIN","ia":"CENTER"},"sz":["H","H"]}
+{"d":5,"p":"1:535","i":"1:536","t":"F","n":"Logo SOLLUX","b":[160,18,150,48],"clip":1,"sz":["F","F"],"asset":"src/assets/logo_sollux.svg"}
+{"d":5,"p":"1:535","i":"1:544","t":"F","n":"Links","b":[374,33.5,596,17],"al":{"m":"H","p":[0,0,0,0],"g":32,"ja":"MIN","ia":"CENTER"},"sz":["H","H"],"mm":{"maxWidth":1600}}
+{"d":6,"p":"1:544","i":"1:545","t":"F","n":"Mini button","b":[374,33.5,65,17],"al":{"m":"H","p":[0,0,0,0],"g":4,"ja":"MIN","ia":"CENTER"},"sz":["H","H"]}
+{"d":7,"p":"1:545","i":"1:546","t":"F","n":"Link text","b":[374,33.5,45,17],"al":{"m":"H","p":[0,0,0,0],"g":10,"ja":"CENTER","ia":"CENTER"},"sz":["H","H"]}
+{"d":8,"p":"1:546","i":"1:547","t":"T","n":"Lampy","b":[374,33.5,45,17],"fill":"#FFFFFF","sz":["H","H"],"tx":"Lampy","ta":["L","T"],"tar":"WIDTH_AND_HEIGHT","font":"Bold 700 14px/120% #FFFFFF"}
+{"d":7,"p":"1:545","i":"1:548","t":"F","n":"angle-down","b":[423,34,16,16],"clip":1,"sz":["F","F"],"asset":"src/assets/ikona_strzalka_dol.svg"}
+{"d":6,"p":"1:544","i":"1:550","t":"F","n":"Mini button","b":[471,33.5,63,17],"al":{"m":"H","p":[0,0,0,0],"g":4,"ja":"MIN","ia":"CENTER"},"sz":["H","H"]}
+{"d":7,"p":"1:550","i":"1:551","t":"F","n":"Link text","b":[471,33.5,43,17],"al":{"m":"H","p":[0,0,0,0],"g":10,"ja":"CENTER","ia":"CENTER"},"sz":["H","H"]}
+{"d":8,"p":"1:551","i":"1:552","t":"T","n":"Kolory","b":[471,33.5,43,17],"fill":"#FFFFFF","sz":["H","H"],"tx":"Kolory","ta":["L","T"],"tar":"WIDTH_AND_HEIGHT","font":"Bold 700 14px/120% #FFFFFF"}
+{"d":7,"p":"1:550","i":"1:553","t":"F","n":"angle-down","b":[518,34,16,16],"clip":1,"sz":["F","F"],"asset":"src/assets/ikona_strzalka_dol.svg"}
+{"d":6,"p":"1:544","i":"1:555","t":"F","n":"Mini button","b":[566,33.5,116,17],"al":{"m":"H","p":[0,0,0,0],"g":4,"ja":"MIN","ia":"CENTER"},"sz":["H","H"]}
+{"d":7,"p":"1:555","i":"1:556","t":"F","n":"Link text","b":[566,33.5,96,17],"al":{"m":"H","p":[0,0,0,0],"g":10,"ja":"CENTER","ia":"CENTER"},"sz":["H","H"]}
+{"d":8,"p":"1:556","i":"1:557","t":"T","n":"Pomieszczenia","b":[566,33.5,96,17],"fill":"#FFFFFF","sz":["H","H"],"tx":"Pomieszczenia","ta":["L","T"],"tar":"WIDTH_AND_HEIGHT","font":"Bold 700 14px/120% #FFFFFF"}
+{"d":7,"p":"1:555","i":"1:558","t":"F","n":"angle-down","b":[666,34,16,16],"clip":1,"sz":["F","F"],"asset":"src/assets/ikona_strzalka_dol.svg"}
+{"d":6,"p":"1:544","i":"1:560","t":"F","n":"Mini button","b":[714,33.5,56,17],"al":{"m":"H","p":[0,0,0,0],"g":4,"ja":"MIN","ia":"CENTER"},"sz":["H","H"]}
+{"d":7,"p":"1:560","i":"1:561","t":"F","n":"Link text","b":[714,33.5,56,17],"al":{"m":"H","p":[0,0,0,0],"g":10,"ja":"CENTER","ia":"CENTER"},"sz":["H","H"]}
+{"d":8,"p":"1:561","i":"1:562","t":"T","n":"Nowości","b":[714,33.5,56,17],"fill":"#FFFFFF","sz":["H","H"],"tx":"Nowości","ta":["L","T"],"tar":"WIDTH_AND_HEIGHT","font":"Bold 700 14px/120% #FFFFFF"}
+{"d":6,"p":"1:544","i":"1:563","t":"F","n":"Mini button","b":[802,33.5,73,17],"al":{"m":"H","p":[0,0,0,0],"g":4,"ja":"MIN","ia":"CENTER"},"sz":["H","H"]}
+{"d":7,"p":"1:563","i":"1:564","t":"F","n":"Link text","b":[802,33.5,73,17],"al":{"m":"H","p":[0,0,0,0],"g":10,"ja":"CENTER","ia":"CENTER"},"sz":["H","H"]}
+{"d":8,"p":"1:564","i":"1:565","t":"T","n":"Bestsellery","b":[802,33.5,73,17],"fill":"#FFFFFF","sz":["H","H"],"tx":"Bestsellery","ta":["L","T"],"tar":"WIDTH_AND_HEIGHT","font":"Bold 700 14px/120% #FFFFFF"}
+{"d":6,"p":"1:544","i":"1:566","t":"F","n":"Mini button","b":[907,33.5,63,17],"al":{"m":"H","p":[0,0,0,0],"g":4,"ja":"MIN","ia":"CENTER"},"sz":["H","H"]}
+{"d":7,"p":"1:566","i":"1:567","t":"F","n":"Link text","b":[907,33.5,63,17],"al":{"m":"H","p":[0,0,0,0],"g":10,"ja":"CENTER","ia":"CENTER"},"sz":["H","H"]}
+{"d":8,"p":"1:567","i":"1:568","t":"T","n":"Promocje","b":[907,33.5,63,17],"fill":"#FFFFFF","sz":["H","H"],"tx":"Promocje","ta":["L","T"],"tar":"WIDTH_AND_HEIGHT","font":"Bold 700 14px/120% #FFFFFF"}
+{"d":4,"p":"1:534","i":"1:569","t":"F","n":"Search","b":[1034,16,370,52],"rad":100,"stroke":"#E7E7E7","sw":1,"al":{"m":"V","p":[16,24,16,24],"g":0,"ja":"MIN","ia":"MIN"},"sz":["F","H"],"grow":1}
+{"d":5,"p":"1:569","i":"1:570","t":"F","n":"Content","b":[1058,32,322,20],"al":{"m":"H","p":[0,0,0,0],"g":16,"ja":"MIN","ia":"CENTER"},"sz":["F","H"]}
+{"d":6,"p":"1:570","i":"1:571","t":"T","n":"Czego szukasz?","b":[1058,33.5,286,17],"fill":"#FFFFFF","sz":["F","H"],"grow":1,"tx":"Czego szukasz?","ta":["L","T"],"tar":"HEIGHT","font":"Bold 700 14px/120% #FFFFFF"}
+{"d":6,"p":"1:570","i":"1:572","t":"F","n":"search","b":[1360,32,20,20],"clip":1,"sz":["F","F"],"asset":"src/assets/ikona_szukaj.svg"}
+{"d":4,"p":"1:534","i":"1:574","t":"F","n":"Ikony","b":[1468,18,292,48],"al":{"m":"H","p":[0,0,0,0],"g":8,"ja":"MAX","ia":"CENTER"},"sz":["H","H"]}
+{"d":5,"p":"1:574","i":"1:575","t":"F","n":"Konfigurator","b":[1468,21,180,42],"rad":100,"al":{"m":"H","p":[11,16,11,16],"g":9,"ja":"MIN","ia":"CENTER"},"sz":["H","H"]}
+{"d":6,"p":"1:575","i":"1:576","t":"F","n":"cube","b":[1484,32,20,20],"clip":1,"sz":["F","F"],"asset":"src/assets/ikona_konfigurator.svg"}
+{"d":6,"p":"1:575","i":"1:578","t":"T","n":"Stwórz swoją lampę","b":[1513,35,119,14],"fill":"#FFFFFF","sz":["H","H"],"tx":"Stwórz swoją lampę","ta":["L","T"],"tar":"WIDTH_AND_HEIGHT","font":"Bold 700 13px/110% #FFFFFF"}
+{"d":5,"p":"1:574","i":"1:579","t":"F","n":"Circle button","b":[1656,18,48,48],"rad":100,"al":{"m":"H","p":[0,0,0,0],"g":8,"ja":"CENTER","ia":"CENTER"},"sz":["F","F"],"asset":"src/assets/ikona_konto.svg"}
+{"d":5,"p":"1:574","i":"1:585","t":"F","n":"Basket navi icon","b":[1712,18,48,48],"rad":100,"al":{"m":"H","p":[0,0,0,0],"g":8,"ja":"CENTER","ia":"CENTER"},"sz":["F","F"],"asset":"src/assets/ikona_koszyk.svg"}

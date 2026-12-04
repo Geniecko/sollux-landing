@@ -25,6 +25,10 @@ Consult these guides before working on related tasks:
 
 Before working on any section or area of the page, read `docs/brief.md`. It holds the general rules and the instructions for each section and area.
 
+## Design snapshot
+
+Before building or styling any section, read `docs/design/README.md`: the frozen Figma design (layout, sizes, colors, type, copy, asset map), with per-section layer dumps in `docs/design/snapshot/` and assets in `src/assets/`. Take every design value from the snapshot. Figma MCP has a small free call limit: call it only when the snapshot lacks something, and ask the user first.
+
 ## Agent skills
 
 ### Issue tracker

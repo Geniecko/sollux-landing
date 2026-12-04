@@ -1,0 +1,77 @@
+{"d":2,"p":"1:708","i":"1:834","t":"F","n":"Bottom","b":[0,3719,1920,208],"fill":"#FFFFFF","al":{"m":"V","p":[0,16,16,16],"g":10,"ja":"CENTER","ia":"CENTER"},"sz":["F","H"]}
+{"d":3,"p":"1:834","i":"1:835","t":"F","n":"Content","b":[160,3719,1600,192],"stroke":"#E7E7E7","sw":[1,0,0,0],"al":{"m":"H","p":[0,0,0,0],"g":32,"ja":"MIN","ia":"MIN"},"sz":["F","H"],"mm":{"maxWidth":1600}}
+{"d":4,"p":"1:835","i":"1:836","t":"F","n":"Płatności","b":[160,3719,512,192],"stroke":"#E7E7E7","sw":[0,1,0,0],"al":{"m":"V","p":[32,32,32,0],"g":24,"ja":"MIN","ia":"MIN"},"sz":["F","F"],"grow":1}
+{"d":5,"p":"1:836","i":"1:837","t":"T","b":[160,3751,480,14],"fill":"#1E1E1E","sz":["F","H"],"tx":"Płatności i dostawy","ta":["L","T"],"tar":"HEIGHT","font":"Bold 700 13px/110% #1E1E1E"}
+{"d":5,"p":"1:836","i":"1:838","t":"F","n":"Grid","b":[160,3789,317,80],"al":{"m":"H","p":[0,0,0,0],"g":8,"ja":"MIN","ia":"CENTER","wrap":1,"cg":8},"sz":["F","F"]}
+{"d":6,"p":"1:838","i":"1:839","t":"F","n":"Payment+Delivery","b":[160,3789,57,36],"rad":4,"clip":1,"al":{"m":"V","p":[6,7,6,7],"g":0,"ja":"CENTER","ia":"CENTER"},"sz":["H","H"]}
+{"d":7,"p":"1:839","i":"1:840","t":"F","n":"Placeholder logo","b":[167,3795,43,24],"clip":1,"al":{"m":"H","p":[0,0,0,0],"g":0,"ja":"MIN","ia":"MIN"},"sz":["F","F"]}
+{"d":8,"p":"1:840","i":"1:841","t":"F","n":"Płatności+Dostawcy","b":[167,3795,43,24],"fill":"obraz src/assets/platnosc_visa.png (cover) grayscale","clip":1,"al":{"m":"H","p":[0,0,0,0],"g":10,"ja":"MIN","ia":"MIN"},"sz":["F","F"]}
+{"d":6,"p":"1:838","i":"1:842","t":"F","n":"Payment+Delivery","b":[225,3789,57,36],"rad":4,"clip":1,"al":{"m":"V","p":[6,7,6,7],"g":0,"ja":"CENTER","ia":"CENTER"},"sz":["H","H"]}
+{"d":7,"p":"1:842","i":"1:843","t":"F","n":"Placeholder logo","b":[232,3795,43,24],"clip":1,"al":{"m":"H","p":[0,0,0,0],"g":0,"ja":"MIN","ia":"MIN"},"sz":["F","F"]}
+{"d":8,"p":"1:843","i":"1:844","t":"F","n":"Płatności+Dostawcy","b":[232,3795,43,24],"fill":"obraz src/assets/platnosc_mastercard.png (cover) grayscale","clip":1,"al":{"m":"H","p":[0,0,0,0],"g":10,"ja":"MIN","ia":"MIN"},"sz":["F","F"]}
+{"d":6,"p":"1:838","i":"1:845","t":"F","n":"Payment+Delivery","b":[290,3789,57,36],"rad":4,"clip":1,"al":{"m":"V","p":[6,7,6,7],"g":0,"ja":"CENTER","ia":"CENTER"},"sz":["H","H"]}
+{"d":7,"p":"1:845","i":"1:846","t":"F","n":"Placeholder logo","b":[297,3795,43,24],"clip":1,"al":{"m":"H","p":[0,0,0,0],"g":0,"ja":"MIN","ia":"MIN"},"sz":["F","F"]}
+{"d":8,"p":"1:846","i":"1:847","t":"F","n":"Płatności+Dostawcy","b":[297,3795,43,24],"fill":"obraz src/assets/platnosc_payu.png (cover) grayscale","clip":1,"al":{"m":"H","p":[0,0,0,0],"g":10,"ja":"MIN","ia":"MIN"},"sz":["F","F"]}
+{"d":6,"p":"1:838","i":"1:848","t":"F","n":"Payment+Delivery","b":[355,3789,57,36],"rad":4,"clip":1,"al":{"m":"V","p":[6,7,6,7],"g":0,"ja":"CENTER","ia":"CENTER"},"sz":["H","H"]}
+{"d":7,"p":"1:848","i":"1:849","t":"F","n":"Placeholder logo","b":[362,3795,43,24],"clip":1,"al":{"m":"H","p":[0,0,0,0],"g":0,"ja":"MIN","ia":"MIN"},"sz":["F","F"]}
+{"d":8,"p":"1:849","i":"1:850","t":"F","n":"Płatności+Dostawcy","b":[362,3795,43,24],"fill":"obraz src/assets/platnosc_paypal.png (cover) grayscale","clip":1,"al":{"m":"H","p":[0,0,0,0],"g":10,"ja":"MIN","ia":"MIN"},"sz":["F","F"]}
+{"d":6,"p":"1:838","i":"1:851","t":"F","n":"Payment+Delivery","b":[420,3789,57,36],"rad":4,"clip":1,"al":{"m":"V","p":[6,7,6,7],"g":0,"ja":"CENTER","ia":"CENTER"},"sz":["H","H"]}
+{"d":7,"p":"1:851","i":"1:852","t":"F","n":"Placeholder logo","b":[427,3795,43,24],"clip":1,"al":{"m":"H","p":[0,0,0,0],"g":0,"ja":"MIN","ia":"MIN"},"sz":["F","F"]}
+{"d":8,"p":"1:852","i":"1:853","t":"F","n":"Płatności+Dostawcy","b":[427,3795,43,24],"fill":"obraz src/assets/dostawa_inpost.png (cover) grayscale","clip":1,"al":{"m":"H","p":[0,0,0,0],"g":10,"ja":"MIN","ia":"MIN"},"sz":["F","F"]}
+{"d":6,"p":"1:838","i":"1:854","t":"F","n":"Payment+Delivery","b":[160,3833,57,36],"rad":4,"clip":1,"al":{"m":"V","p":[6,7,6,7],"g":0,"ja":"CENTER","ia":"CENTER"},"sz":["H","H"]}
+{"d":7,"p":"1:854","i":"1:855","t":"F","n":"Placeholder logo","b":[167,3839,43,24],"clip":1,"al":{"m":"H","p":[0,0,0,0],"g":0,"ja":"MIN","ia":"MIN"},"sz":["F","F"]}
+{"d":8,"p":"1:855","i":"1:856","t":"F","n":"Płatności+Dostawcy","b":[167,3839,43,24],"fill":"obraz src/assets/dostawa_dpd.png (cover) grayscale","clip":1,"al":{"m":"H","p":[0,0,0,0],"g":10,"ja":"MIN","ia":"MIN"},"sz":["F","F"]}
+{"d":6,"p":"1:838","i":"1:857","t":"F","n":"Payment+Delivery","b":[225,3833,57,36],"rad":4,"clip":1,"al":{"m":"V","p":[6,7,6,7],"g":0,"ja":"CENTER","ia":"CENTER"},"sz":["H","H"]}
+{"d":7,"p":"1:857","i":"1:858","t":"F","n":"Placeholder logo","b":[232,3839,43,24],"clip":1,"al":{"m":"H","p":[0,0,0,0],"g":0,"ja":"MIN","ia":"MIN"},"sz":["F","F"]}
+{"d":8,"p":"1:858","i":"1:859","t":"F","n":"Płatności+Dostawcy","b":[232,3839,43,24],"fill":"obraz src/assets/dostawa_paczka_w_ruchu.png (cover) grayscale","clip":1,"al":{"m":"H","p":[0,0,0,0],"g":10,"ja":"MIN","ia":"MIN"},"sz":["F","F"]}
+{"d":6,"p":"1:838","i":"1:860","t":"F","n":"Payment+Delivery","b":[290,3833,57,36],"rad":4,"clip":1,"al":{"m":"V","p":[6,7,6,7],"g":0,"ja":"CENTER","ia":"CENTER"},"sz":["H","H"]}
+{"d":7,"p":"1:860","i":"1:861","t":"F","n":"Placeholder logo","b":[297,3839,43,24],"clip":1,"al":{"m":"H","p":[0,0,0,0],"g":0,"ja":"MIN","ia":"MIN"},"sz":["F","F"]}
+{"d":8,"p":"1:861","i":"1:862","t":"F","n":"Płatności+Dostawcy","b":[297,3839,43,24],"fill":"obraz src/assets/dostawa_dhl.png (cover) grayscale","clip":1,"al":{"m":"H","p":[0,0,0,0],"g":10,"ja":"MIN","ia":"MIN"},"sz":["F","F"]}
+{"d":6,"p":"1:838","i":"1:863","t":"F","n":"Payment+Delivery","b":[355,3833,57,36],"rad":4,"clip":1,"al":{"m":"V","p":[6,7,6,7],"g":0,"ja":"CENTER","ia":"CENTER"},"sz":["H","H"]}
+{"d":7,"p":"1:863","i":"1:864","t":"F","n":"Placeholder logo","b":[362,3839,43,24],"clip":1,"al":{"m":"H","p":[0,0,0,0],"g":0,"ja":"MIN","ia":"MIN"},"sz":["F","F"]}
+{"d":8,"p":"1:864","i":"1:865","t":"F","n":"Płatności+Dostawcy","b":[362,3839,43,24],"fill":"obraz src/assets/dostawa_gls.png (cover) grayscale","clip":1,"al":{"m":"H","p":[0,0,0,0],"g":10,"ja":"MIN","ia":"MIN"},"sz":["F","F"]}
+{"d":6,"p":"1:838","i":"1:866","t":"F","n":"Payment+Delivery","b":[420,3833,57,36],"rad":4,"clip":1,"al":{"m":"V","p":[6,7,6,7],"g":0,"ja":"CENTER","ia":"CENTER"},"sz":["H","H"]}
+{"d":7,"p":"1:866","i":"1:867","t":"F","n":"Placeholder logo","b":[427,3839,43,24],"clip":1,"al":{"m":"H","p":[0,0,0,0],"g":0,"ja":"MIN","ia":"MIN"},"sz":["F","F"]}
+{"d":8,"p":"1:867","i":"1:868","t":"F","n":"Płatności+Dostawcy","b":[427,3839,43,24],"fill":"obraz src/assets/dostawa_poczta_polska.png (cover) grayscale","clip":1,"al":{"m":"H","p":[0,0,0,0],"g":10,"ja":"MIN","ia":"MIN"},"sz":["F","F"]}
+{"d":4,"p":"1:835","i":"1:869","t":"F","n":"Nagrody","b":[704,3719,512,192],"stroke":"#E7E7E7","sw":[0,1,0,0],"al":{"m":"V","p":[32,32,32,32],"g":24,"ja":"MIN","ia":"MIN"},"sz":["F","F"],"grow":1}
+{"d":5,"p":"1:869","i":"1:870","t":"T","b":[736,3751,448,14],"fill":"#1E1E1E","sz":["F","H"],"tx":"Nagrody","ta":["L","T"],"tar":"HEIGHT","font":"Bold 700 13px/110% #1E1E1E"}
+{"d":5,"p":"1:869","i":"1:871","t":"F","n":"Frame 6","b":[736,3789,294,90],"al":{"m":"H","p":[0,0,0,0],"g":3,"ja":"MIN","ia":"MIN","wrap":1,"cg":3},"sz":["F","H"]}
+{"d":6,"p":"1:871","i":"1:872","t":"R","n":"Dg_icon 2","b":[736,3789,96,44],"fill":"obraz src/assets/nagroda_rzetelna_firma.jpg (cover) grayscale","sz":["F","F"]}
+{"d":6,"p":"1:871","i":"1:873","t":"R","n":"orly-oswietlenia 2","b":[835,3789,96,43],"fill":"obraz src/assets/nagroda_orly_oswietlenia.jpg (cover) grayscale","sz":["F","F"]}
+{"d":6,"p":"1:871","i":"1:874","t":"R","n":"e-gazele-biznesu-2021 2","b":[934,3789,94,43],"fill":"obraz src/assets/nagroda_gazele_biznesu.jpg (cover) grayscale","sz":["F","F"]}
+{"d":6,"p":"1:871","i":"1:875","t":"R","n":"solidna-firma-2021 2","b":[736,3836,96,43],"fill":"obraz src/assets/nagroda_solidna_firma.jpg (cover) grayscale","sz":["F","F"]}
+{"d":6,"p":"1:871","i":"1:876","t":"R","n":"polska-gwarancja-jakosci 2","b":[835,3836,96,43],"fill":"obraz src/assets/nagroda_polska_gwarancja_jakosci.jpg (cover) grayscale","sz":["F","F"]}
+{"d":6,"p":"1:871","i":"1:877","t":"R","n":"firma-godna-zaufania 2","b":[934,3836,51,42],"fill":"obraz src/assets/nagroda_firma_godna_zaufania.jpg (cover) grayscale","sz":["F","F"]}
+{"d":4,"p":"1:835","i":"1:878","t":"F","n":"Nasze sklepy","b":[1248,3719,512,192],"al":{"m":"V","p":[32,32,32,32],"g":24,"ja":"MIN","ia":"MIN"},"sz":["F","F"],"grow":1}
+{"d":5,"p":"1:878","i":"1:879","t":"T","b":[1280,3751,448,14],"fill":"#1E1E1E","sz":["F","H"],"tx":"Nasze sklepy","ta":["L","T"],"tar":"HEIGHT","font":"Bold 700 13px/110% #1E1E1E"}
+{"d":5,"p":"1:878","i":"1:880","t":"F","n":"Flags","b":[1280,3789,312,32],"al":{"m":"H","p":[0,0,0,0],"g":8,"ja":"MIN","ia":"CENTER"},"sz":["H","H"]}
+{"d":6,"p":"1:880","i":"1:881","t":"F","n":"flag","b":[1280,3789,32,32],"rad":100,"clip":1,"al":{"m":"V","p":[0,0,0,0],"g":0,"ja":"CENTER","ia":"CENTER"},"sz":["F","F"],"asset":"src/assets/flaga_pl.svg"}
+{"d":6,"p":"1:880","i":"1:886","t":"F","n":"flag","b":[1320,3789,32,32],"rad":100,"clip":1,"al":{"m":"V","p":[0,0,0,0],"g":0,"ja":"CENTER","ia":"CENTER"},"sz":["F","F"],"asset":"src/assets/flaga_de.svg"}
+{"d":6,"p":"1:880","i":"1:892","t":"F","n":"flag","b":[1360,3789,32,32],"rad":100,"clip":1,"al":{"m":"V","p":[0,0,0,0],"g":0,"ja":"CENTER","ia":"CENTER"},"sz":["F","F"],"asset":"src/assets/flaga_es.svg"}
+{"d":7,"p":"1:892","i":"1:893","t":"F","n":"Flag","b":[1364,3793,24,24],"rad":100,"fill":"#FFFFFF","clip":1,"al":{"m":"V","p":[0,0,0,0],"g":10,"ja":"MIN","ia":"MIN"},"sz":["F","F"]}
+{"d":8,"p":"1:893","i":"1:894","t":"F","n":"Flags","b":[1364,3793,24,24],"rad":100,"fill":"#FFFFFF","clip":1,"al":{"m":"V","p":[0,0,0,0],"g":10,"ja":"MIN","ia":"MIN"},"sz":["F","F"]}
+{"d":9,"p":"1:894","i":"1:895","t":"F","n":"photo [Vectorized]","b":[1364,3793,24,24],"fill":"(ukryty) #FFFFFF","clip":1,"sz":["F","F"],"svg":"część pliku src/assets/flaga_es.svg"}
+{"d":9,"p":"1:894","i":"1:899","t":"F","n":"photo","b":[1364,3793,24,24],"hid":1,"fill":"obraz hash 839bed3acd4b64e5b0b657017ed20a6ca7e5904d (cover)","clip":1,"sz":["F","F"]}
+{"d":6,"p":"1:880","i":"1:900","t":"F","n":"flag","b":[1400,3789,32,32],"rad":100,"clip":1,"al":{"m":"V","p":[0,0,0,0],"g":0,"ja":"CENTER","ia":"CENTER"},"sz":["F","F"],"asset":"src/assets/flaga_ro.svg"}
+{"d":6,"p":"1:880","i":"1:906","t":"F","n":"flag","b":[1440,3789,32,32],"rad":100,"clip":1,"al":{"m":"V","p":[0,0,0,0],"g":0,"ja":"CENTER","ia":"CENTER"},"sz":["F","F"],"asset":"src/assets/flaga_fr.svg"}
+{"d":6,"p":"1:880","i":"1:912","t":"F","n":"flag","b":[1480,3789,32,32],"rad":100,"clip":1,"al":{"m":"V","p":[0,0,0,0],"g":0,"ja":"CENTER","ia":"CENTER"},"sz":["F","F"],"asset":"src/assets/flaga_gb.svg"}
+{"d":6,"p":"1:880","i":"1:932","t":"F","n":"flag","b":[1520,3789,32,32],"rad":100,"clip":1,"al":{"m":"V","p":[0,0,0,0],"g":0,"ja":"CENTER","ia":"CENTER"},"sz":["F","F"],"asset":"src/assets/flaga_nl.svg"}
+{"d":6,"p":"1:880","i":"1:938","t":"F","n":"flag","b":[1560,3789,32,32],"rad":100,"clip":1,"al":{"m":"V","p":[0,0,0,0],"g":0,"ja":"CENTER","ia":"CENTER"},"sz":["F","F"],"asset":"src/assets/flaga_se.svg"}
+{"d":2,"p":"1:708","i":"1:946","t":"F","n":"Caption","b":[0,3927,1920,121],"fill":"#FFFFFF","al":{"m":"V","p":[32,24,32,24],"g":48,"ja":"CENTER","ia":"CENTER"},"sz":["F","H"]}
+{"d":3,"p":"1:946","i":"1:947","t":"F","n":"Content","b":[160,3959,1600,57],"al":{"m":"V","p":[0,0,0,0],"g":8,"ja":"MIN","ia":"MIN"},"sz":["F","H"],"mm":{"maxWidth":1600}}
+{"d":4,"p":"1:947","i":"1:948","t":"F","n":"info VAT","b":[160,3959,1600,36],"al":{"m":"H","p":[0,0,0,0],"g":32,"ja":"MIN","ia":"CENTER"},"sz":["F","H"]}
+{"d":5,"p":"1:948","i":"1:949","t":"T","b":[160,3970.5,474,13],"fill":"#1E1E1E","sz":["H","H"],"tx":"W sklepie prezentujemy ceny brutto (z VAT). Stawki VAT dla konsumentów z kraju: Polska.","ta":["L","T"],"tar":"WIDTH_AND_HEIGHT","font":"Medium 500 12px/110% #1E1E1E"}
+{"d":5,"p":"1:948","i":"1:950","t":"V","n":"Divider","b":[666,3977,890,0],"stroke":"#E7E7E7","sw":1,"sa":"CENTER","sz":["F","F"],"grow":1,"svg":"linia 1 px; zrób w CSS"}
+{"d":5,"p":"1:948","i":"1:951","t":"F","n":"Logotypy","b":[1588,3959,172,36],"al":{"m":"H","p":[0,0,0,0],"g":8,"ja":"MIN","ia":"CENTER"},"sz":["H","H"],"svg":"grupa nierozpisana, pliki dzieci w zawiera","zawiera":["src/assets/logo_idomods.svg","src/assets/logo_idosell.svg"]}
+{"d":4,"p":"1:947","i":"1:990","t":"F","n":"Shop contact","b":[160,4003,1600,13],"al":{"m":"H","p":[0,0,0,0],"g":24,"ja":"MIN","ia":"MIN"},"sz":["F","H"]}
+{"d":5,"p":"1:990","i":"1:991","t":"T","b":[160,4003,99,13],"fill":"#1E1E1E","sz":["H","H"],"tx":"NIP: 6070082443","ta":["L","T"],"tar":"WIDTH_AND_HEIGHT","font":"Medium 500 12px/110% #1E1E1E"}
+{"d":5,"p":"1:990","i":"1:992","t":"F","n":"Tel","b":[283,4003,227,13],"al":{"m":"H","p":[0,0,0,0],"g":16,"ja":"MIN","ia":"CENTER"},"sz":["H","H"]}
+{"d":6,"p":"1:992","i":"1:993","t":"F","n":"Mini button","b":[283,4003,95,13],"al":{"m":"H","p":[0,0,0,0],"g":4,"ja":"MIN","ia":"CENTER"},"sz":["H","H"]}
+{"d":7,"p":"1:993","i":"1:994","t":"F","n":"Link text","b":[283,4003,95,13],"al":{"m":"H","p":[0,0,0,0],"g":10,"ja":"CENTER","ia":"CENTER"},"sz":["H","H"]}
+{"d":8,"p":"1:994","i":"1:995","t":"T","b":[283,4003,95,13],"fill":"#1E1E1E","sz":["H","H"],"tx":"+48 668 806 323","ta":["L","T"],"tar":"WIDTH_AND_HEIGHT","font":"Medium 500 12px/110% #1E1E1E"}
+{"d":6,"p":"1:992","i":"1:996","t":"T","b":[394,4003,116,13],"fill":"#1E1E1E","sz":["H","H"],"tx":"(Pn - Pt 7:00 - 15:00)","ta":["L","T"],"tar":"WIDTH_AND_HEIGHT","font":"Medium 500 12px/110% #1E1E1E"}
+{"d":5,"p":"1:990","i":"1:997","t":"F","n":"Mini button","b":[534,4003,81,13],"al":{"m":"H","p":[0,0,0,0],"g":4,"ja":"MIN","ia":"CENTER"},"sz":["H","H"]}
+{"d":6,"p":"1:997","i":"1:998","t":"F","n":"Link text","b":[534,4003,81,13],"al":{"m":"H","p":[0,0,0,0],"g":10,"ja":"CENTER","ia":"CENTER"},"sz":["H","H"]}
+{"d":7,"p":"1:998","i":"1:999","t":"T","b":[534,4003,81,13],"fill":"#1E1E1E","sz":["H","H"],"tx":"sklep@sollux.pl","ta":["L","T"],"tar":"WIDTH_AND_HEIGHT","font":"Medium 500 12px/110% #1E1E1E"}
+{"d":5,"p":"1:990","i":"1:1000","t":"T","b":[639,4003,129,13],"fill":"#1E1E1E","sz":["H","H"],"tx":"Sollux Lighting Sp. z o.o.","ta":["L","T"],"tar":"WIDTH_AND_HEIGHT","font":"Medium 500 12px/110% #1E1E1E"}
+{"d":5,"p":"1:990","i":"1:1001","t":"T","b":[792,4003,280,13],"fill":"#1E1E1E","sz":["H","H"],"tx":"Władysława Łokietka 35, 64-840 Budzyń (POLSKA)","ta":["L","T"],"tar":"WIDTH_AND_HEIGHT","font":"Medium 500 12px/110% #1E1E1E"}
