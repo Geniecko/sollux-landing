@@ -139,7 +139,7 @@ Plan budowy landingu SOLLUX w Astro (SSG) + Tailwind CSS 4, uzgodniony na sesji 
 - **Porównanie wizualne (Playwright, lokalnie, nie w CI):**
   - zrzut sekcji przy 1920 × 1080 i diff z `docs/design/render/*.png`;
   - przed zrzutem emulujemy `prefers-reduced-motion: reduce` (stoi Slider i shader);
-  - PR sekcji dołącza obraz diffu i procent różnych pikseli. Próg ok. 3% jest orientacyjny i nie blokuje: rozstrzyga przegląd wzrokowy, bo renderowanie fontów zawsze trochę się różni.
+  - diff służy do sprawdzenia lokalnie i nie trafia do PR. Próg ok. 3% jest orientacyjny i nie blokuje: rozstrzyga przegląd wzrokowy, bo renderowanie fontów zawsze trochę się różni.
 - **Domknięcie:** Lighthouse ≥ 95 we wszystkich kategoriach (na `astro preview`) i audyt axe.
 
 ### Workflow
@@ -195,7 +195,7 @@ Zasady:
 
 - Przechodzą `npm run lint`, `npm run format:check`, `astro check`, `npm run build` i testy.
 - Wartości wzięte z `docs/design/README.md` lub ze snapshotu. Brak klas z domyślnej palety Tailwind. Nazwy zgodne z `GLOSSARY.md`.
-- Ticket sekcji: sprawdzony układ przy szerokości 360, 768, 1024, 1280, 1536 i 1920. Przy 1920 × 1080 PR zawiera diff z renderem.
+- Ticket sekcji: sprawdzony układ przy szerokości 360, 768, 1024, 1280, 1536 i 1920.
 - Animacje zgodne z regułą `transform` / `opacity` i z zasadami `prefers-reduced-motion`.
 
 ## Fazy i kroki
