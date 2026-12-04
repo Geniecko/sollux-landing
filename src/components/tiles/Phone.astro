@@ -1,0 +1,71 @@
+---
+import type { ImageMetadata } from "astro";
+import type { SvgComponent } from "astro/types";
+import { Picture } from "astro:assets";
+import body from "../../assets/kafelek_smart_telefon.png";
+import { type Rect, mirrorX, mockupImage, place } from "./mockup";
+
+type Props = {
+  canvas: Rect;
+  focusWidth: number;
+  frame: Rect;
+  phone: Rect;
+  screenShape: Rect;
+  screen: Rect;
+  screenImage: ImageMetadata;
+  screenMask: SvgComponent & ImageMetadata;
+  fade: Rect;
+  mirrored?: boolean;
+};
+
+const {
+  canvas,
+  focusWidth,
+  frame,
+  phone,
+  screenShape,
+  screen,
+  screenImage,
+  screenMask,
+  fade,
+  mirrored = false,
+} = Astro.props;
+
+const shape = mirrored ? mirrorX(screenShape, phone) : screenShape;
+const screenBox = mirrored ? mirrorX(screen, phone) : screen;
+---
+
+<div class="absolute overflow-hidden" style={place(frame, canvas)}>
+  <div
+    class:list={["absolute", mirrored && "-scale-x-100"]}
+    style={place(phone, frame)}
+  >
+    <Picture
+      src={body}
+      alt=""
+      formats={["avif", "webp"]}
+      {...mockupImage(phone.width, focusWidth, body.width)}
+      class="block size-full"
+    />
+    <div
+      class="absolute bg-[#000] mask-size-[100%_100%] mask-no-repeat"
+      style={{
+        ...place(shape, phone),
+        maskImage: `url(${screenMask.src})`,
+      }}
+    >
+      <Picture
+        src={screenImage}
+        alt=""
+        formats={["avif", "webp"]}
+        {...mockupImage(screen.width, focusWidth, screenImage.width)}
+        class="absolute max-w-none"
+        style={place(screenBox, shape)}
+      />
+    </div>
+  </div>
+  <div
+    class="absolute bg-linear-to-b from-tile-smart/1 to-tile-smart"
+    style={place(fade, frame)}
+  />
+</div>

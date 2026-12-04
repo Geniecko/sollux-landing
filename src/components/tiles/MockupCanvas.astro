@@ -1,0 +1,50 @@
+---
+import { TILE_HEIGHT } from "./mockup";
+
+type Props = {
+  width: number;
+  focus: { x: number; width: number };
+};
+
+const { width, focus } = Astro.props;
+---
+
+<div
+  class="mockup-canvas"
+  style={{
+    "--canvas-width": String(width),
+    "--canvas-height": String(TILE_HEIGHT),
+    "--focus-x": String(focus.x),
+    "--focus-width": String(focus.width),
+  }}
+>
+  <slot />
+</div>
+
+<style>
+  /* Below md the focus (the visible part of the Mockup) fills the tile width, centred, capped at the tile height. */
+  .mockup-canvas {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    aspect-ratio: var(--canvas-width) / var(--canvas-height);
+    width: min(
+      100cqw * var(--canvas-width) / var(--focus-width),
+      100cqh * var(--canvas-width) / var(--canvas-height)
+    );
+    translate: calc(
+        -100% * (var(--focus-x) + var(--focus-width) / 2) / var(--canvas-width)
+      )
+      0;
+  }
+
+  @media (width >= 48rem) {
+    .mockup-canvas {
+      left: auto;
+      right: 0;
+      width: auto;
+      height: 100%;
+      translate: none;
+    }
+  }
+</style>

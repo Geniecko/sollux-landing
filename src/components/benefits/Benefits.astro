@@ -1,0 +1,48 @@
+---
+import DeliveryIcon from "../../assets/ikona_dostawa.svg";
+import OfficialStoreIcon from "../../assets/ikona_oficjalny_sklep.svg";
+import PolishProductsIcon from "../../assets/ikona_polskie_produkty.svg";
+import ReturnsIcon from "../../assets/ikona_zwroty.svg";
+import WarrantyIcon from "../../assets/ikona_gwarancja.svg";
+
+const benefits = [
+  {
+    Icon: ReturnsIcon,
+    title: "Zwroty nawet do 100 dni",
+    caption: "szybkie i proste",
+  },
+  {
+    Icon: WarrantyIcon,
+    title: "5 lat gwarancji",
+    caption: "na wszystkie produkty",
+  },
+  { Icon: DeliveryIcon, title: "Darmowa dostawa", caption: "już za 299 zł" },
+  {
+    Icon: PolishProductsIcon,
+    title: "Polskie produkty",
+    caption: "sprawdzona jakość",
+  },
+  {
+    Icon: OfficialStoreIcon,
+    title: "Oficjalny sklep producenta",
+    caption: "gwarancja satysfakcji",
+  },
+];
+---
+
+<ul class="grid md:grid-cols-3 md:gap-8 lg:grid-cols-5">
+  {benefits.map(({ Icon, title, caption }) => (
+    <li class="flex items-center gap-4 p-4 md:flex-col md:items-start md:gap-6">
+      <Icon
+        width={32}
+        height={32}
+        aria-hidden="true"
+        class="shrink-0 text-ink"
+      />
+      <div class="flex flex-col gap-2">
+        <p class="text-subtitle text-ink">{title}</p>
+        <p class="text-caption">{caption}</p>
+      </div>
+    </li>
+  ))}
+</ul>

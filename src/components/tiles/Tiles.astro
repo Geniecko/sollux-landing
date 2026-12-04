@@ -1,0 +1,68 @@
+---
+import CatalogMockup from "./CatalogMockup.astro";
+import ConfiguratorMockup from "./ConfiguratorMockup.astro";
+import SmartMockup from "./SmartMockup.astro";
+import ThoroMockup from "./ThoroMockup.astro";
+import Tile from "./Tile.astro";
+
+const rows = [
+  {
+    columns: "lg:grid-cols-[648fr_936fr]",
+    tiles: [
+      {
+        Mockup: ThoroMockup,
+        eyebrow: "Marka THORO",
+        title: ["Poznaj lampy premium"],
+        cta: "Odwiedź sklep THORO",
+        tone: "light",
+        size: "narrow",
+        background: "bg-ink",
+      },
+      {
+        Mockup: ConfiguratorMockup,
+        eyebrow: "Konfigurator 3D",
+        title: ["Wybierz projekt i dostosuj", "go do swojego wnętrza"],
+        cta: "Stwórz swój projekt",
+        tone: "light",
+        size: "wide",
+        background: "bg-tile-configurator",
+      },
+    ],
+  },
+  {
+    columns: "lg:grid-cols-[936fr_648fr]",
+    tiles: [
+      {
+        Mockup: CatalogMockup,
+        eyebrow: "Katalog",
+        title: ["Odkryj najnowszy katalog"],
+        cta: "Sprawdź katalog",
+        tone: "dark",
+        size: "wide",
+        background: "bg-tile-catalog",
+      },
+      {
+        Mockup: SmartMockup,
+        eyebrow: "SOLLUX SMART",
+        title: ["Przymierz lampę w aplikacji"],
+        cta: "Pobierz aplikację na telefon",
+        tone: "dark",
+        size: "narrow",
+        background: "bg-tile-smart",
+      },
+    ],
+  },
+] as const;
+---
+
+<div class="flex flex-col gap-4">
+  {rows.map(({ columns, tiles }) => (
+    <div class:list={["grid gap-4", columns]}>
+      {tiles.map(({ Mockup, background, title, ...tile }) => (
+        <Tile {...tile} title={[...title]} href="#" class={background}>
+          <Mockup />
+        </Tile>
+      ))}
+    </div>
+  ))}
+</div>

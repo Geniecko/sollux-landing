@@ -1,0 +1,28 @@
+---
+import { Picture } from "astro:assets";
+import ipad from "../../assets/kafelek_katalog_ipad.png";
+import MockupCanvas from "./MockupCanvas.astro";
+import { TILE_HEIGHT, mockupImage, place } from "./mockup";
+
+const canvas = { x: 0, y: 0, width: 936, height: TILE_HEIGHT };
+const frame = { x: 424, y: 54, width: 488, height: 464 };
+const tablet = { x: 316, y: 6, width: 727.6, height: 545.2 };
+const fade = { x: 448, y: 178, width: 464, height: 340 };
+---
+
+<MockupCanvas width={canvas.width} focus={frame}>
+  <div class="absolute overflow-hidden" style={place(frame, canvas)}>
+    <Picture
+      src={ipad}
+      alt=""
+      formats={["avif", "webp"]}
+      {...mockupImage(tablet.width, frame.width, ipad.width)}
+      class="absolute max-w-none"
+      style={place(tablet, frame)}
+    />
+    <div
+      class="absolute bg-linear-to-b from-tile-catalog/1 to-tile-catalog"
+      style={place(fade, frame)}
+    />
+  </div>
+</MockupCanvas>
