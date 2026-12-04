@@ -1,12 +1,11 @@
 ---
+import { Font } from "astro:assets";
 import "../styles/global.css";
 
-interface Props {
-  title?: string;
-  description?: string;
-}
-
-const { title = "Sollux", description = "" } = Astro.props;
+const title =
+  "SOLLUX | Kolor i forma w nowym świetle – oficjalny sklep producenta lamp";
+const description =
+  "Oficjalny sklep SOLLUX, polskiego producenta lamp. Bestsellery, konfigurator 3D, darmowa dostawa już za 299 zł, 5 lat gwarancji i zwroty nawet do 100 dni.";
 ---
 
 <!doctype html>
@@ -14,13 +13,23 @@ const { title = "Sollux", description = "" } = Astro.props;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
-    <meta name="generator" content={Astro.generator} />
-    {description && <meta name="description" content={description} />}
     <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#101011" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <Font cssVariable="--font-red-hat-display" preload />
   </head>
-  <body class="min-h-dvh bg-white text-neutral-900 antialiased">
-    <slot />
+  <body class="font-sans antialiased">
+    <a
+      href="#main"
+      class="text-button sr-only z-50 text-body focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:rounded-full focus:bg-accent focus:px-6 focus:py-4"
+    >
+      Przejdź do treści
+    </a>
+    <slot name="header" />
+    <main id="main">
+      <slot />
+    </main>
+    <slot name="footer" />
   </body>
 </html>

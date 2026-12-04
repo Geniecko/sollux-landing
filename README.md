@@ -1,43 +1,102 @@
-# Astro Starter Kit: Minimal
+# Sollux landing
+
+Jednostronicowy landing sklepu z lampami SOLLUX w Astro (SSG) i Tailwind CSS 4. Strona powstaje według zamrożonego projektu z Figmy (`docs/design/`), briefu (`docs/brief.md`) i planu (`docs/plan.md`).
+
+## Wymagania
+
+- Node.js ≥ 22.23.4
+- npm
+- Dostęp do sieci przy buildzie: Astro Fonts API pobiera wtedy Red Hat Display z Google i serwuje go z `dist/`. W przeglądarce strona nie wysyła żądań do Google Fonts.
+
+## Instalacja
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Serwer deweloperski
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+```sh
+npm run dev
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+Strona działa pod `http://localhost:4321`.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+Serwer można też uruchomić w tle i zarządzać nim poleceniami Astro:
 
-Any static assets, like images, can be placed in the `public/` directory.
+```sh
+npx astro dev --background   # start w tle
+npx astro dev status         # czy działa i pod jakim adresem
+npx astro dev logs           # logi (z --follow na bieżąco)
+npx astro dev stop           # zatrzymanie
+```
 
-## 🧞 Commands
+## Build i podgląd
 
-All commands are run from the root of the project, from a terminal:
+```sh
+npm run build     # statyczna strona w dist/
+npm run preview   # serwuje dist/ pod http://localhost:4321
+```
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+## Jakość kodu
 
-## 👀 Want to learn more?
+| Polecenie              | Co robi                                                    |
+| ---------------------- | ---------------------------------------------------------- |
+| `npm run lint`         | ESLint                                                     |
+| `npm run lint:fix`     | ESLint z automatycznymi poprawkami                         |
+| `npm run format`       | Prettier: formatuje pliki                                  |
+| `npm run format:check` | Prettier: tylko sprawdza formatowanie                      |
+| `npm run check`        | `astro check`: typy w plikach `.astro` i TypeScript        |
+| `npm test`             | Vitest: testy `*.test.ts` w `src/` (jednorazowe przejście) |
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+CI (GitHub Actions, `.github/workflows/ci.yml`) uruchamia przy każdym PR i pushu do `main` kolejno: `lint`, `format:check`, `check`, `build` i `test`.
+
+## Porównania wizualne
+
+`npm run visual` robi zrzut Sekcji strony przy 1920 × 1080 i porównuje go piksel po pikselu z renderem z Figmy w `docs/design/render/`. Przed zrzutem emuluje `prefers-reduced-motion: reduce`, więc Slider i shader stoją. Działa lokalnie, nie w CI.
+
+Za pierwszym razem pobierz przeglądarkę:
+
+```sh
+npx playwright install chromium
+```
+
+Uruchomienie:
+
+```sh
+npm run visual                    # wszystkie oznaczone Sekcje na stronie
+npm run visual -- hero stopka     # tylko wskazane Sekcje
+npm run visual -- hero --url http://localhost:4321/   # na już działającym serwerze
+```
+
+Bez `--url` skrypt sam buduje stronę i uruchamia na czas porównania `astro preview` na porcie 4329. Z `--url` porównuje stronę spod podanego adresu; najlepiej `npm run preview`, bo serwer deweloperski dokłada pasek narzędzi Astro.
+
+### Oznaczanie Sekcji
+
+Element Sekcji dostaje atrybut `data-visual` z kluczem renderu. Na stronie każdy klucz występuje najwyżej raz.
+
+| `data-visual`      | Render                                              |
+| ------------------ | --------------------------------------------------- |
+| `hero`             | `docs/design/render/sekcja_01_hero.png`             |
+| `wartosci-kafelki` | `docs/design/render/sekcja_02_wartosci_kafelki.png` |
+| `shader`           | `docs/design/render/sekcja_03_shader.png`           |
+| `stopka`           | `docs/design/render/sekcja_04_stopka.png`           |
+
+Wartości i Kafelki leżą w jednej Sekcji i mają jeden wspólny render, więc atrybut `data-visual="wartosci-kafelki"` dostaje element całej Sekcji, a nie Wartości ani Kafelki osobno.
+
+```astro
+<section data-visual="wartosci-kafelki">
+  <Benefits />
+  <Tiles />
+</section>
+```
+
+### Wynik
+
+Pliki trafiają do `tests/visual/output/` (katalog jest w `.gitignore`):
+
+- `<sekcja>.actual.png`: zrzut Sekcji;
+- `<sekcja>.diff.png`: różnice zaznaczone na czerwono; gdy rozmiary się różnią, cały obszar poza częścią wspólną też jest czerwony;
+- `<sekcja>.json`: rozmiary zrzutu i renderu, liczba różnych pikseli i ich procent.
+
+Procent różnych pikseli jest też wypisywany w konsoli. Próg ok. 3% jest orientacyjny i nie blokuje: fonty zawsze renderują się trochę inaczej, więc rozstrzyga przegląd wzrokowy. PR Sekcji dołącza obraz diffu i procent.

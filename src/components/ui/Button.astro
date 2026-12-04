@@ -1,0 +1,41 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Variant = "accent" | "ink";
+
+type Props = { variant: Variant } & (
+  | (Omit<HTMLAttributes<"a">, "type"> & { href: string })
+  | (HTMLAttributes<"button"> & { href?: never })
+);
+
+const { variant, href, class: className, ...attrs } = Astro.props;
+const Tag = href === undefined ? "button" : "a";
+const elementAttrs =
+  href === undefined
+    ? { type: "button" as const, ...attrs }
+    : { href, ...attrs };
+
+const variants: Record<Variant, string> = {
+  // Focus ring colors are an exception to currentColor: docs/plan.md, "Dostępność".
+  accent: "bg-accent text-body focus-visible:outline-accent",
+  ink: "bg-ink text-white focus-visible:outline-ink",
+};
+---
+
+<Tag
+  class:list={[
+    "text-button relative isolate inline-flex items-center justify-center rounded-full px-6 py-4 whitespace-nowrap",
+    variants[variant],
+    className,
+  ]}
+  {...elementAttrs}
+>
+  {variant === "ink" && (
+    <span
+      data-hover-layer
+      aria-hidden="true"
+      class="absolute inset-0 -z-10 rounded-[inherit] bg-ink-hover opacity-0"
+    />
+  )}
+  <slot />
+</Tag>

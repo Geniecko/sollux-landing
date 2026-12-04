@@ -122,6 +122,7 @@ Plan budowy landingu SOLLUX w Astro (SSG) + Tailwind CSS 4, uzgodniony na sesji 
 
 - `lang="pl"`, skip link „Przejdź do treści”, landmarki (`header`, `nav`, `main`, `footer`).
 - Focus ring wszędzie: `outline: 2px solid currentColor; outline-offset: 2px`.
+  - Wyjątek: przyciski z wypełnieniem (`Button`) dostają kolor pierścienia dobrany tak, żeby był widoczny na tle, na którym stoją, bo `currentColor` to kolor tekstu na wypełnieniu. Czarny przycisk ma pierścień `ink` (biały zniknąłby na jasnych Kafelkach), żółty ma `accent` (ciemny `body` ginąłby na Hero i w Sekcji shader).
 - Slider:
   - `role="region"` z `aria-roledescription="karuzela"` i etykietą;
   - `aria-live="off"`, bo zmienia się sam;

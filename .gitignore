@@ -22,3 +22,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# visual comparison output (npm run visual)
+tests/visual/output/
