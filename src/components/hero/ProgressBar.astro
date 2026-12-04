@@ -1,0 +1,28 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"div"> & { count: number };
+
+const { count, class: className, ...attrs } = Astro.props;
+---
+
+<div class:list={["flex gap-1", className]} {...attrs}>
+  {Array.from({ length: count }, (_, index) => (
+    <button
+      type="button"
+      aria-label={`Pokaż slajd ${index + 1}`}
+      aria-current={index === 0 ? "true" : undefined}
+      class="w-16 py-2.75"
+    >
+      <span class="block h-0.5 overflow-hidden bg-line/50">
+        <span
+          data-progress-fill
+          class:list={[
+            "block size-full origin-left bg-accent",
+            index === 0 ? "scale-x-100" : "scale-x-0",
+          ]}
+        />
+      </span>
+    </button>
+  ))}
+</div>

@@ -1,0 +1,74 @@
+---
+import { Picture } from "astro:assets";
+import interior from "../../assets/hero_baner2.png";
+import ArrowLeftIcon from "../../assets/ikona_strzalka_lewo.svg";
+import ArrowRightIcon from "../../assets/ikona_strzalka_prawo.svg";
+import Button from "../ui/Button.astro";
+import Container from "../ui/Container.astro";
+import IconButton from "../ui/IconButton.astro";
+import ProgressBar from "./ProgressBar.astro";
+import Scene from "./Scene.astro";
+import TrustmateBadge from "./TrustmateBadge.astro";
+---
+
+<section
+  aria-labelledby="hero-title"
+  class="relative isolate flex min-h-svh flex-col justify-end overflow-hidden pt-20 lg:h-[min(56.25vw,100svh)] lg:min-h-0 lg:justify-center lg:pt-0"
+>
+  <div class="absolute inset-0 -z-10">
+    <div class="absolute inset-0">
+      <Picture
+        src={interior}
+        alt=""
+        formats={["avif", "webp"]}
+        widths={[640, 960, 1280, 1920]}
+        sizes="(min-width: 64rem) 100vw, (min-aspect-ratio: 16/9) 100vw, 178vh"
+        class="size-full object-cover"
+      />
+      <div
+        aria-hidden="true"
+        class="absolute inset-x-0 top-0 h-50 bg-linear-to-b from-[#000]/55 to-transparent"
+      ></div>
+    </div>
+    <Scene class="absolute inset-0" />
+  </div>
+
+  <!-- Container centres itself with auto margins, which would stop it stretching as a flex item. -->
+  <div>
+    <Container class="pb-16 md:px-20 md:pb-28 lg:px-34 lg:py-16">
+      <div class="flex flex-col items-start gap-8">
+        <div class="flex flex-col gap-4 text-white">
+          <p class="text-lead">Bestsellery SOLLUX</p>
+          <h1 id="hero-title" class="text-hero">
+            Kolor i forma
+            <br />w nowym świetle
+          </h1>
+        </div>
+        <Button variant="accent" href="#">
+          Sprawdź bestsellery
+        </Button>
+        <TrustmateBadge class="md:absolute md:right-4 md:bottom-8 lg:right-18" />
+      </div>
+    </Container>
+  </div>
+
+  <div class="hidden text-line md:block">
+    <IconButton
+      icon={ArrowLeftIcon}
+      label="Poprzedni slajd"
+      variant="ink-20"
+      class="absolute top-1/2 left-4 -translate-y-1/2 lg:left-18"
+    />
+    <IconButton
+      icon={ArrowRightIcon}
+      label="Następny slajd"
+      variant="ink-20"
+      class="absolute top-1/2 right-4 -translate-y-1/2 lg:right-18"
+    />
+  </div>
+
+  <ProgressBar
+    count={2}
+    class="absolute bottom-5.25 left-1/2 -translate-x-1/2"
+  />
+</section>

@@ -1,0 +1,23 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import StarIcon from "../../assets/ikona_gwiazdka.svg";
+
+type Props = HTMLAttributes<"div">;
+
+const { class: className, ...attrs } = Astro.props;
+---
+
+<div
+  class:list={[
+    "inline-flex items-center gap-3 rounded-full bg-ink/40 px-6 py-3 whitespace-nowrap text-white",
+    className,
+  ]}
+  {...attrs}
+>
+  <span class="flex items-center gap-0.5">
+    <span class="sr-only">Ocena w Trustmate:</span>
+    <span class="text-subtitle">4.8</span>
+    <StarIcon width={20} height={20} aria-hidden="true" />
+  </span>
+  <span class="text-small">Uwielbiany przez klientów</span>
+</div>

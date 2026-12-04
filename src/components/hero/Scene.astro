@@ -1,0 +1,71 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import lamp1 from "../../assets/lampa1.png";
+import lamp2 from "../../assets/lampa2.png";
+import lamp3 from "../../assets/lampa3.png";
+import Lamp from "./Lamp.astro";
+
+type Props = HTMLAttributes<"div">;
+
+const { class: className, ...attrs } = Astro.props;
+
+// Top-left corner of each PNG in the 1920 × 1080 Scene, fitted to the design render at native size.
+// The lamp table in docs/design/README.md measures the visible lamp, without the PNGs' transparent margins.
+const lamps = [
+  { image: lamp1, x: 761, y: 86 },
+  { image: lamp3, x: 419, y: 435 },
+  { image: lamp2, x: 1076, y: 332 },
+];
+
+const SCENE_WIDTH = 1920;
+const SCENE_HEIGHT = 1080;
+const percent = (value: number, of: number) => `${(value / of) * 100}%`;
+---
+
+<div class:list={["slide-1", className]} {...attrs}>
+  <div class="slide-1-background absolute inset-0"></div>
+  <div class="scene absolute aspect-video">
+    {lamps.map(({ image, x, y }) => (
+      <Lamp
+        image={image}
+        left={percent(x, SCENE_WIDTH)}
+        top={percent(y, SCENE_HEIGHT)}
+        width={percent(image.width, SCENE_WIDTH)}
+      />
+    ))}
+  </div>
+</div>
+
+<style>
+  .slide-1 {
+    container-type: size;
+  }
+
+  .slide-1-background {
+    background: linear-gradient(
+      174deg,
+      #865a3c 0%,
+      #a5714d 20%,
+      #c5895f 40%,
+      #dfa171 60%,
+      #f0b380 80%,
+      #f9c08f 100%
+    );
+  }
+
+  /* Below lg the lamps' bounding box (x 435–1518, y 115–815 of the 1920 × 1080 Scene) fills the top of the Hero. */
+  .scene {
+    top: 5.5rem;
+    left: 50%;
+    width: min((100cqw - 2rem) * 1920 / 1083, 45cqh * 1920 / 700);
+    translate: calc(-976.5 / 1920 * 100%) calc(-115 / 1080 * 100%);
+  }
+
+  @media (width >= 64rem) {
+    .scene {
+      top: 50%;
+      width: max(100cqw, 100cqh * 16 / 9);
+      translate: -50% -50%;
+    }
+  }
+</style>
