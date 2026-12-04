@@ -1,0 +1,98 @@
+---
+import AccountIcon from "../../assets/ikona_konto.svg";
+import BasketIcon from "../../assets/ikona_koszyk.svg";
+import ConfiguratorIcon from "../../assets/ikona_konfigurator.svg";
+import MenuIcon from "../../assets/ikona_menu.svg";
+import ChevronIcon from "../../assets/ikona_strzalka_dol.svg";
+import Logo from "../../assets/logo_sollux.svg";
+import Container from "../ui/Container.astro";
+import IconButton from "../ui/IconButton.astro";
+import MobileMenu from "./MobileMenu.astro";
+import SearchForm from "./SearchForm.astro";
+
+const links = [
+  { label: "Lampy", chevron: true },
+  { label: "Kolory", chevron: true },
+  { label: "Pomieszczenia", chevron: true },
+  { label: "Nowości", chevron: false },
+  { label: "Bestsellery", chevron: false },
+  { label: "Promocje", chevron: false },
+];
+
+const menuId = "mobile-menu";
+---
+
+<header class="group/header absolute inset-x-0 top-0 z-10 isolate py-4 text-white has-[[data-mobile-menu][open]]:fixed has-[[data-mobile-menu][open]]:text-ink">
+  <span
+    data-hover-layer
+    aria-hidden="true"
+    class="absolute inset-0 -z-10 bg-white opacity-0 group-has-[[data-mobile-menu][open]]/header:opacity-100"
+  ></span>
+  <Container class="flex items-center gap-2 xl:gap-8 2xl:gap-16">
+    <IconButton
+      icon={MenuIcon}
+      label="Menu"
+      variant="transparent"
+      aria-expanded="false"
+      aria-controls={menuId}
+      data-menu-toggle
+      class="xl:hidden group-has-[[data-mobile-menu][open]]/header:invisible"
+    />
+    <a href="#" aria-label="SOLLUX, strona główna" class="shrink-0">
+      <Logo width={150} height={48} aria-hidden="true" />
+    </a>
+    <nav aria-label="Menu" class="hidden xl:block">
+      <ul class="flex items-center gap-8">
+        {links.map(({ label, chevron }) => (
+          <li class="flex">
+            <a
+              href="#"
+              class="text-nav inline-flex items-center gap-1 whitespace-nowrap"
+            >
+              {label}
+              {chevron && (
+                <ChevronIcon width={16} height={16} aria-hidden="true" />
+              )}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <SearchForm class="hidden flex-1 xl:flex" />
+    <div class="ml-auto flex items-center gap-2">
+      <a
+        href="#"
+        aria-label="Stwórz swoją lampę"
+        class="hidden items-center gap-2.25 rounded-full p-3.5 xl:inline-flex 2xl:px-4 2xl:py-2.75"
+      >
+        <ConfiguratorIcon width={20} height={20} aria-hidden="true" />
+        <span class="text-label hidden whitespace-nowrap 2xl:inline">
+          Stwórz swoją lampę
+        </span>
+      </a>
+      <IconButton
+        icon={AccountIcon}
+        label="Moje konto"
+        variant="transparent"
+        href="#"
+      />
+      <IconButton
+        icon={BasketIcon}
+        label="Koszyk"
+        variant="transparent"
+        href="#"
+      />
+    </div>
+  </Container>
+  <MobileMenu id={menuId} links={links} />
+</header>
+
+<script>
+  import { initMobileMenu } from "../../scripts/header/mobile-menu";
+
+  const toggle =
+    document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
+  const dialog =
+    document.querySelector<HTMLDialogElement>("[data-mobile-menu]");
+  if (toggle && dialog) initMobileMenu(toggle, dialog, "(min-width: 80rem)");
+</script>

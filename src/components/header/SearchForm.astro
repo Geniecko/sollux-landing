@@ -1,0 +1,26 @@
+---
+import SearchIcon from "../../assets/ikona_szukaj.svg";
+
+type Props = { class?: string };
+
+const { class: className } = Astro.props;
+---
+
+<form
+  role="search"
+  class:list={[
+    "flex min-w-0 items-center gap-4 rounded-full border border-line px-5.75 py-3.75 outline-offset-2 outline-current has-[input:focus-visible]:outline-2",
+    className,
+  ]}
+>
+  <input
+    type="search"
+    name="q"
+    placeholder="Czego szukasz?"
+    aria-label="Czego szukasz?"
+    class="text-nav min-w-0 flex-1 bg-transparent placeholder:text-current focus-visible:outline-none"
+  />
+  <button type="submit" aria-label="Szukaj" class="flex shrink-0 rounded-full">
+    <SearchIcon width={20} height={20} aria-hidden="true" />
+  </button>
+</form>

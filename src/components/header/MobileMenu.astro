@@ -1,0 +1,58 @@
+---
+import ConfiguratorIcon from "../../assets/ikona_konfigurator.svg";
+import CloseIcon from "../../assets/ikona_zamknij.svg";
+import Container from "../ui/Container.astro";
+import IconButton from "../ui/IconButton.astro";
+import SearchForm from "./SearchForm.astro";
+
+type Props = { id: string; links: { label: string }[] };
+
+const { id, links } = Astro.props;
+---
+
+<dialog
+  id={id}
+  data-mobile-menu
+  aria-label="Panel menu"
+  class="fixed inset-0 m-0 flex h-dvh max-h-none w-full max-w-none flex-col bg-transparent p-0 text-ink not-open:hidden backdrop:bg-transparent"
+>
+  <div class="shrink-0">
+    <Container class="flex h-20 items-center">
+      <IconButton
+        icon={CloseIcon}
+        label="Zamknij menu"
+        variant="transparent"
+        data-menu-close
+      />
+    </Container>
+  </div>
+  <div class="flex-1 overflow-y-auto overscroll-contain border-t border-line bg-white">
+    <Container class="flex flex-col gap-8 py-6">
+      <SearchForm />
+      <nav aria-label="Menu">
+        <ul>
+          {links.map(({ label }) => (
+            <li>
+              <a href="#" class="text-subtitle block py-3">
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <a
+        href="#"
+        class="text-label inline-flex items-center gap-2.25 self-start rounded-full border border-line px-4 py-2.75"
+      >
+        <ConfiguratorIcon width={20} height={20} aria-hidden="true" />
+        Stwórz swoją lampę
+      </a>
+    </Container>
+  </div>
+</dialog>
+
+<style is:global>
+  :root:has([data-mobile-menu][open]) {
+    overflow: hidden;
+  }
+</style>

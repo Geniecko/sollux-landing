@@ -99,4 +99,4 @@ Pliki trafiają do `tests/visual/output/` (katalog jest w `.gitignore`):
 - `<sekcja>.diff.png`: różnice zaznaczone na czerwono; gdy rozmiary się różnią, cały obszar poza częścią wspólną też jest czerwony;
 - `<sekcja>.json`: rozmiary zrzutu i renderu, liczba różnych pikseli i ich procent.
 
-Procent różnych pikseli jest też wypisywany w konsoli. Próg ok. 3% jest orientacyjny i nie blokuje: fonty zawsze renderują się trochę inaczej, więc rozstrzyga przegląd wzrokowy. PR Sekcji dołącza obraz diffu i procent.
+Procent różnych pikseli jest też wypisywany w konsoli. Próg ok. 3% jest orientacyjny i nie blokuje: fonty zawsze renderują się trochę inaczej, więc rozstrzyga przegląd wzrokowy.
