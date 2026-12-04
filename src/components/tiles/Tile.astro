@@ -3,22 +3,22 @@ import Button from "../ui/Button.astro";
 
 type Props = {
   eyebrow: string;
-  title: string[];
+  title: readonly string[];
   cta: string;
   href: string;
-  tone: "light" | "dark";
+  text: "white" | "ink";
   size: "narrow" | "wide";
   class?: string;
 };
 
-const { eyebrow, title, cta, href, tone, size, class: className } = Astro.props;
+const { eyebrow, title, cta, href, text, size, class: className } = Astro.props;
 ---
 
 <article
   class:list={[
     "relative isolate flex h-120 flex-col justify-end overflow-hidden rounded-3xl md:aspect-936/518 md:h-auto",
     size === "narrow" && "lg:aspect-648/518",
-    tone === "light" ? "text-white" : "text-ink",
+    text === "white" ? "text-white" : "text-ink",
     className,
   ]}
 >

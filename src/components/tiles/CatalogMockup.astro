@@ -7,7 +7,7 @@ import { TILE_HEIGHT, mockupImage, place } from "./mockup";
 const canvas = { x: 0, y: 0, width: 936, height: TILE_HEIGHT };
 const frame = { x: 424, y: 54, width: 488, height: 464 };
 const tablet = { x: 316, y: 6, width: 727.6, height: 545.2 };
-const fade = { x: 448, y: 178, width: 464, height: 340 };
+const gradient = { x: 448, y: 178, width: 464, height: 340 };
 ---
 
 <MockupCanvas width={canvas.width} focus={frame}>
@@ -22,7 +22,7 @@ const fade = { x: 448, y: 178, width: 464, height: 340 };
     />
     <div
       class="absolute bg-linear-to-b from-tile-catalog/1 to-tile-catalog"
-      style={place(fade, frame)}
+      style={place(gradient, frame)}
     />
   </div>
 </MockupCanvas>

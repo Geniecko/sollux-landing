@@ -14,12 +14,11 @@ export function place(rect: Rect, parent: Rect) {
   };
 }
 
-// Figma reports phone 1's horizontal flip as a 180° rotation; the render shows a mirror image.
 export function mirrorX(rect: Rect, within: Rect): Rect {
   return { ...rect, x: 2 * within.x + within.width - rect.x - rect.width };
 }
 
-export function rotatedRect(
+export function unrotatedRect(
   boundingBox: Rect,
   width: number,
   height: number,

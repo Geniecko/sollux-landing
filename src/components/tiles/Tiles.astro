@@ -14,7 +14,7 @@ const rows = [
         eyebrow: "Marka THORO",
         title: ["Poznaj lampy premium"],
         cta: "Odwiedź sklep THORO",
-        tone: "light",
+        text: "white",
         size: "narrow",
         background: "bg-ink",
       },
@@ -23,7 +23,7 @@ const rows = [
         eyebrow: "Konfigurator 3D",
         title: ["Wybierz projekt i dostosuj", "go do swojego wnętrza"],
         cta: "Stwórz swój projekt",
-        tone: "light",
+        text: "white",
         size: "wide",
         background: "bg-tile-configurator",
       },
@@ -37,7 +37,7 @@ const rows = [
         eyebrow: "Katalog",
         title: ["Odkryj najnowszy katalog"],
         cta: "Sprawdź katalog",
-        tone: "dark",
+        text: "ink",
         size: "wide",
         background: "bg-tile-catalog",
       },
@@ -46,7 +46,7 @@ const rows = [
         eyebrow: "SOLLUX SMART",
         title: ["Przymierz lampę w aplikacji"],
         cta: "Pobierz aplikację na telefon",
-        tone: "dark",
+        text: "ink",
         size: "narrow",
         background: "bg-tile-smart",
       },
@@ -58,8 +58,8 @@ const rows = [
 <div class="flex flex-col gap-4">
   {rows.map(({ columns, tiles }) => (
     <div class:list={["grid gap-4", columns]}>
-      {tiles.map(({ Mockup, background, title, ...tile }) => (
-        <Tile {...tile} title={[...title]} href="#" class={background}>
+      {tiles.map(({ Mockup, background, ...tile }) => (
+        <Tile {...tile} href="#" class={background}>
           <Mockup />
         </Tile>
       ))}

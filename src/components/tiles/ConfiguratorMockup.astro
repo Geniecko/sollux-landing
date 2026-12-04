@@ -3,10 +3,10 @@ import { Picture } from "astro:assets";
 import macbook from "../../assets/kafelek_konfigurator_macbook.png";
 import Ring from "../../assets/kafelek_konfigurator_pierscien.svg";
 import MockupCanvas from "./MockupCanvas.astro";
-import { TILE_HEIGHT, mockupImage, place, rotatedRect } from "./mockup";
+import { TILE_HEIGHT, mockupImage, place, unrotatedRect } from "./mockup";
 
 const canvas = { x: 0, y: 0, width: 936, height: TILE_HEIGHT };
-const focus = { x: 408, width: 629 };
+const focus = { x: 408, width: 528 };
 
 const ring = { x: 446.6, y: 112.2, width: 202.6, height: 202.6 };
 const SWATCH_SIZE = 37.7;
@@ -19,14 +19,14 @@ const swatches = [
   { color: "#837060", x: 478.5, y: 229.3 },
   { color: "#0E2A94", x: 492.3, y: 169.1 },
 ];
-const ringFade = rotatedRect(
+const ringGradient = unrotatedRect(
   { x: 408.4, y: 92.6, width: 354, height: 258.3 },
   327.9,
   134.1,
 );
 const screen = { x: 336, y: -20, width: 700.9, height: 524.7 };
-const screenFade = { x: 437, y: 315, width: 464, height: 159 };
-const fade =
+const screenGradient = { x: 437, y: 315, width: 464, height: 159 };
+const gradient =
   "absolute bg-linear-to-b from-tile-configurator/1 to-tile-configurator";
 ---
 
@@ -50,8 +50,8 @@ const fade =
     />
   ))}
   <div
-    class:list={[fade, "rotate-[-24.6deg]"]}
-    style={place(ringFade, canvas)}
+    class:list={[gradient, "rotate-[-24.6deg]"]}
+    style={place(ringGradient, canvas)}
   />
   <Picture
     src={macbook}
@@ -61,5 +61,5 @@ const fade =
     class="absolute max-w-none"
     style={place(screen, canvas)}
   />
-  <div class={fade} style={place(screenFade, canvas)} />
+  <div class={gradient} style={place(screenGradient, canvas)} />
 </MockupCanvas>

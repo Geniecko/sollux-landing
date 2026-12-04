@@ -14,7 +14,7 @@ type Props = {
   screen: Rect;
   screenImage: ImageMetadata;
   screenMask: SvgComponent & ImageMetadata;
-  fade: Rect;
+  gradient: Rect;
   mirrored?: boolean;
 };
 
@@ -27,7 +27,7 @@ const {
   screen,
   screenImage,
   screenMask,
-  fade,
+  gradient,
   mirrored = false,
 } = Astro.props;
 
@@ -66,6 +66,6 @@ const screenBox = mirrored ? mirrorX(screen, phone) : screen;
   </div>
   <div
     class="absolute bg-linear-to-b from-tile-smart/1 to-tile-smart"
-    style={place(fade, frame)}
+    style={place(gradient, frame)}
   />
 </div>
