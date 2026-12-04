@@ -22,7 +22,7 @@ import TrustmateBadge from "./TrustmateBadge.astro";
         alt=""
         formats={["avif", "webp"]}
         widths={[640, 960, 1280, 1920]}
-        sizes="(min-width: 64rem) 100vw, 178vh"
+        sizes="(min-width: 64rem) 100vw, (min-aspect-ratio: 16/9) 100vw, 178vh"
         class="size-full object-cover"
       />
       <div
@@ -33,6 +33,7 @@ import TrustmateBadge from "./TrustmateBadge.astro";
     <Scene class="absolute inset-0" />
   </div>
 
+  <!-- Container centres itself with auto margins, which would stop it stretching as a flex item. -->
   <div>
     <Container class="pb-16 md:px-20 md:pb-28 lg:px-34 lg:py-16">
       <div class="flex flex-col items-start gap-8">

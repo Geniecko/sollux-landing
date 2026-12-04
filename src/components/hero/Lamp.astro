@@ -4,25 +4,15 @@ import { Picture } from "astro:assets";
 
 type Props = {
   image: ImageMetadata;
-  x: number;
-  y: number;
+  left: string;
+  top: string;
+  width: string;
 };
 
-const SCENE_WIDTH = 1920;
-const SCENE_HEIGHT = 1080;
-
-const { image, x, y } = Astro.props;
-const percent = (value: number, of: number) => `${(value / of) * 100}%`;
+const { image, left, top, width } = Astro.props;
 ---
 
-<div
-  class="absolute"
-  style={{
-    left: percent(x, SCENE_WIDTH),
-    top: percent(y, SCENE_HEIGHT),
-    width: percent(image.width, SCENE_WIDTH),
-  }}
->
+<div class="absolute" style={{ left, top, width }}>
   <div data-lamp>
     <Picture
       src={image}

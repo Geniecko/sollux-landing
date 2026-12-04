@@ -16,13 +16,22 @@ const lamps = [
   { image: lamp3, x: 419, y: 435 },
   { image: lamp2, x: 1076, y: 332 },
 ];
+
+const SCENE_WIDTH = 1920;
+const SCENE_HEIGHT = 1080;
+const percent = (value: number, of: number) => `${(value / of) * 100}%`;
 ---
 
 <div class:list={["slide-1", className]} {...attrs}>
   <div class="slide-1-background absolute inset-0"></div>
   <div class="scene absolute aspect-video">
-    {lamps.map((lamp) => (
-      <Lamp {...lamp} />
+    {lamps.map(({ image, x, y }) => (
+      <Lamp
+        image={image}
+        left={percent(x, SCENE_WIDTH)}
+        top={percent(y, SCENE_HEIGHT)}
+        width={percent(image.width, SCENE_WIDTH)}
+      />
     ))}
   </div>
 </div>

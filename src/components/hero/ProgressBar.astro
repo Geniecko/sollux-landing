@@ -1,9 +1,9 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 
-type Props = HTMLAttributes<"div"> & { count: number; active?: number };
+type Props = HTMLAttributes<"div"> & { count: number };
 
-const { count, active = 0, class: className, ...attrs } = Astro.props;
+const { count, class: className, ...attrs } = Astro.props;
 ---
 
 <div class:list={["flex gap-1", className]} {...attrs}>
@@ -11,7 +11,7 @@ const { count, active = 0, class: className, ...attrs } = Astro.props;
     <button
       type="button"
       aria-label={`Pokaż slajd ${index + 1}`}
-      aria-current={index === active ? "true" : undefined}
+      aria-current={index === 0 ? "true" : undefined}
       class="w-16 py-2.75"
     >
       <span class="block h-0.5 overflow-hidden bg-line/50">
@@ -19,7 +19,7 @@ const { count, active = 0, class: className, ...attrs } = Astro.props;
           data-progress-fill
           class:list={[
             "block size-full origin-left bg-accent",
-            index === active ? "scale-x-100" : "scale-x-0",
+            index === 0 ? "scale-x-100" : "scale-x-0",
           ]}
         />
       </span>
