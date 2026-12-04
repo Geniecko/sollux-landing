@@ -65,6 +65,10 @@ Animacja typu shader w tle sekcji.
 - Realizacja jako shader WebGL renderowany w czasie rzeczywistym, nie GIF ani wideo, żeby uniknąć zacięcia na pętli.
 - Tekst i przycisk są statyczne i leżą nad animacją.
 
-## Otwarte pytania
+## Rozstrzygnięcia
 
-- Zasada „animujemy tylko `transform` i `opacity`” koliduje z menu (zmiana koloru tła, tekstu, ikon i logo) i z przyciskiem w kafelkach (zmiana koloru tła). Obie zmiany da się zrobić przez `opacity`: biała warstwa nad nagłówkiem, dwie wersje logo i ikon nakładane na siebie, ciemniejsza warstwa w przycisku. Druga opcja to dopuścić w tych miejscach przejścia `color` i `background-color`. Do decyzji.
+- **Zasada „tylko `transform` i `opacity`” a zmiany koloru (menu 02, kafelki 05).** Rozwiązanie hybrydowe:
+  - tła zmieniają się przez warstwę z `opacity`: biała warstwa pod treścią nagłówka, warstwa `#4A4A4A` pod tekstem przycisku;
+  - kolor tekstu, ikon i logo w nagłówku zmienia się przez `transition: color` (ikony i logo mają `currentColor`).
+
+  Powód: przejście `color` wymusza repaint tylko małego obszaru, przez 250 ms i tylko na hover, więc kosztu nie widać. Odwzorowanie go przez `opacity` wymagałoby podwójnej nawigacji w DOM. Reguła obowiązuje bez wyjątków dla animacji długich, ciągłych i dużych: slider, lampy, shader, skalowanie Mockupu w kafelkach.
