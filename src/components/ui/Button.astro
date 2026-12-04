@@ -1,0 +1,44 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Variant = "accent" | "ink";
+
+/** A link when `href` is given, otherwise a `<button type="button">`. */
+type Props = { variant: Variant } & (
+  | (Omit<HTMLAttributes<"a">, "type"> & { href: string })
+  | (HTMLAttributes<"button"> & { href?: never })
+);
+
+const { variant, href, class: className, ...attrs } = Astro.props;
+const Tag = href === undefined ? "button" : "a";
+// A button never submits a form by accident; an explicit `type` in attrs still wins.
+const elementAttrs =
+  href === undefined
+    ? { type: "button" as const, ...attrs }
+    : { href, ...attrs };
+
+const variants: Record<Variant, string> = {
+  accent: "bg-accent text-body",
+  // White text would make a currentColor focus ring vanish on light Kafelki.
+  ink: "bg-ink text-white focus-visible:outline-ink",
+};
+---
+
+<Tag
+  class:list={[
+    "text-button relative isolate inline-flex items-center justify-center rounded-full px-6 py-4 whitespace-nowrap",
+    variants[variant],
+    className,
+  ]}
+  {...elementAttrs}
+>
+  {variant === "ink" && (
+    // Hover background (brief 05): faded in with opacity, never by animating background-color.
+    <span
+      data-hover-layer
+      aria-hidden="true"
+      class="absolute inset-0 -z-10 rounded-[inherit] bg-ink-hover opacity-0"
+    />
+  )}
+  <slot />
+</Tag>

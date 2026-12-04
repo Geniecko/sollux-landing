@@ -1,1 +1,76 @@
 @import "tailwindcss";
+
+@theme {
+  /* Only the design colors exist; the default palette generates no CSS. */
+  --color-*: initial;
+  --color-ink: #101011;
+  --color-body: #1e1e1e;
+  --color-white: #ffffff;
+  --color-accent: #f2bf25;
+  --color-line: #e7e7e7;
+  --color-ink-hover: #4a4a4a;
+  --color-tile-configurator: #72a3f3;
+  --color-tile-catalog: #fdf8eb;
+  --color-tile-smart: #e8e4df;
+  --color-configurator-ring: #c7dcff;
+
+  /* Red Hat Display is self-hosted through the Astro Fonts API (astro.config.mjs, <Font /> in Layout). */
+  --font-*: initial;
+  --font-sans: var(--font-red-hat-display);
+
+  /*
+   * Typography: one class sets size, line height and weight. Color is set separately.
+   * Display styles scale linearly between the 360 and 1920 viewport widths:
+   * clamp(min, min - slope * 360px + slope * 100vw, max), slope = (max - min) / 1560px.
+   * The default type scale (text-sm, text-xl...) is removed: every text style comes from the design.
+   */
+  --text-*: initial;
+  --text-hero: clamp(2.25rem, 1.9615rem + 1.2821vw, 3.5rem);
+  --text-hero--line-height: 1;
+  --text-hero--font-weight: 700;
+  --text-shader-title: clamp(2rem, 1.7115rem + 1.2821vw, 3.25rem);
+  --text-shader-title--line-height: 1.1;
+  --text-shader-title--font-weight: 700;
+  --text-tile-title: clamp(1.5rem, 1.3846rem + 0.5128vw, 2rem);
+  --text-tile-title--line-height: 1.1;
+  --text-tile-title--font-weight: 700;
+  --text-subtitle: clamp(1.125rem, 1.0817rem + 0.1923vw, 1.3125rem);
+  --text-subtitle--line-height: 1.1;
+  --text-subtitle--font-weight: 700;
+  --text-lead: 1rem;
+  --text-lead--line-height: 1.2;
+  --text-lead--font-weight: 500;
+  --text-shader-caption: 1rem;
+  --text-shader-caption--line-height: 1.3;
+  --text-shader-caption--font-weight: 500;
+  --text-button: 1rem;
+  --text-button--line-height: 1.2;
+  --text-button--font-weight: 700;
+  --text-nav: 0.875rem;
+  --text-nav--line-height: 1.2;
+  --text-nav--font-weight: 700;
+  --text-caption: 0.875rem;
+  --text-caption--line-height: 1.2;
+  --text-caption--font-weight: 500;
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.1;
+  --text-label--font-weight: 700;
+  --text-small: 0.8125rem;
+  --text-small--line-height: 1.1;
+  --text-small--font-weight: 500;
+  --text-fine: 0.75rem;
+  --text-fine--line-height: 1.1;
+  --text-fine--font-weight: 500;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-white);
+    color: var(--color-body);
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+}
