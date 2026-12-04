@@ -253,7 +253,7 @@ Pozycje mockupów poniżej podano **względem lewego górnego rogu kafelka**. Gr
 **SOLLUX SMART (`1:680`), 648 × 518, tło `#E8E4DF`:**
 
 - Tekst `#101011`: nadtytuł „SOLLUX SMART”, tytuł „Przymierz lampę w aplikacji”, przycisk „Pobierz aplikacje na telefon” (251 × 51).
-- Telefon 1: ramka przycinająca na (79, 72), 230 × 231. Cała grupa jest **obrócona o 180°**: każdy element stoi w swoim bboxie i ma `rotate(180deg)`. Warstwy od spodu:
+- Telefon 1: ramka przycinająca na (79, 72), 230 × 231. Cała grupa jest **odbita w poziomie** (`scaleX(-1)`). Figma zapisuje to odbicie jako obrót o 180° (`rot` w snapshocie), ale render pokazuje lustrzane odbicie: wycięcie aparatu jest u góry, a pionowe odstępy ekranu od obudowy są takie same jak w telefonie 2. Bboxy poniżej to pozycje na stronie, już po odbiciu. Warstwy od spodu:
   1. Obudowa `kafelek_smart_telefon.png` (969 × 1230) na (86, 78), 223 × 283.1.
   2. Czarny kształt ekranu na (97.3, 82.6), 205.9 × 264.4.
   3. Ekran `kafelek_smart_ekran1.png` na (92.3, 81.5), 216.4 × 267.3, przycięty maską `kafelek_smart_maska_ekranu1.svg` (CSS `mask-image`, wymiar i pozycja jak kształt z pkt 2).

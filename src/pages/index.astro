@@ -1,10 +1,19 @@
 ---
+import Benefits from "../components/benefits/Benefits.astro";
 import Header from "../components/header/Header.astro";
 import Hero from "../components/hero/Hero.astro";
+import Tiles from "../components/tiles/Tiles.astro";
+import Container from "../components/ui/Container.astro";
 import Layout from "../layouts/Layout.astro";
 ---
 
 <Layout>
   <Header slot="header" />
   <Hero />
+  <section data-visual="wartosci-kafelki" class="bg-white py-21.5">
+    <Container class="flex flex-col gap-16">
+      <Benefits />
+      <Tiles />
+    </Container>
+  </section>
 </Layout>
