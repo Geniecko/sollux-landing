@@ -4,7 +4,7 @@ precision highp float;
 precision mediump float;
 #endif
 
-// STOP_COUNT is defined by the renderer from params.ts.
+// STOP_COUNT and STREAK_COUNT are defined by the renderer from params.ts.
 
 uniform vec2 uResolution;
 uniform float uPhase;
@@ -13,14 +13,12 @@ uniform vec3 uStopColors[STOP_COUNT];
 uniform float uStopOffsets[STOP_COUNT];
 uniform float uBaseAngle;
 
-uniform float uStreakAngle;
-uniform vec3 uLightColor;
-uniform float uLightAlpha;
-uniform vec3 uLightBand;
-uniform vec2 uLightMask;
-uniform vec3 uShadowColor;
-uniform float uShadowAlpha;
-uniform vec3 uShadowBand;
+uniform vec3 uStreakColors[STREAK_COUNT];
+uniform float uStreakAlphas[STREAK_COUNT];
+uniform float uStreakAngles[STREAK_COUNT];
+uniform float uStreakCenters[STREAK_COUNT];
+uniform vec2 uStreakWidths[STREAK_COUNT];
+uniform vec2 uStreakFades[STREAK_COUNT];
 
 uniform float uWaveScale;
 uniform float uWaveOrbit;
@@ -46,11 +44,16 @@ float noise(vec2 p) {
 }
 
 // Sampling along a circle in noise space makes the motion repeat seamlessly once per cycle.
-float wave(vec2 p, vec2 seed) {
-  vec2 orbit = uWaveOrbit * vec2(cos(uPhase), sin(uPhase));
+float wave(vec2 p, vec2 seed, float phase) {
+  vec2 orbit = uWaveOrbit * vec2(cos(phase), sin(phase));
   float slow = noise(p + seed + orbit);
   float fine = noise(p * 2.0 + seed.yx - orbit);
-  return (slow * 0.75 + fine * 0.25) * 2.0 - 1.0;
+  return slow * 0.75 + fine * 0.25;
+}
+
+// Zero at phase 0, so the frame at rest is the design.
+float sway(vec2 p, vec2 seed) {
+  return wave(p, seed, uPhase) - wave(p, seed, 0.0);
 }
 
 // Position along a CSS linear-gradient line at `angle` (degrees), with y pointing down.
@@ -70,24 +73,21 @@ vec3 ramp(float t) {
   return color;
 }
 
-float band(float t, vec3 b) {
-  return smoothstep(b.x, b.y, t) * (1.0 - smoothstep(b.y, b.z, t));
-}
-
 void main() {
   vec2 px = vec2(gl_FragCoord.x, uResolution.y - gl_FragCoord.y);
   vec2 p = px / uResolution.y * uWaveScale;
+  float v = px.y / uResolution.y;
 
-  float base = gradientPosition(px, uBaseAngle) + uBaseSway * wave(p, vec2(0.0));
-  vec3 color = ramp(base);
+  vec3 color = ramp(gradientPosition(px, uBaseAngle) + uBaseSway * sway(p, vec2(0.0)));
 
-  float streak = gradientPosition(px, uStreakAngle);
-  float light = band(streak + uStreakSway * wave(p, vec2(17.3, 4.1)), uLightBand);
-  float mask = clamp((px.y / uResolution.y - uLightMask.x) / (uLightMask.y - uLightMask.x), 0.0, 1.0);
-  color = mix(color, uLightColor, uLightAlpha * light * mask);
-
-  float shadow = band(streak + uStreakSway * wave(p, vec2(-9.7, 31.2)), uShadowBand);
-  color = mix(color, uShadowColor, uShadowAlpha * shadow);
+  float streakShift = uStreakSway * sway(p, vec2(17.3, 4.1));
+  for (int i = 0; i < STREAK_COUNT; i++) {
+    float t = gradientPosition(px, uStreakAngles[i]) + streakShift - uStreakCenters[i];
+    float width = t < 0.0 ? uStreakWidths[i].x : uStreakWidths[i].y;
+    float band = exp(-(t * t) / (width * width));
+    float fade = smoothstep(uStreakFades[i].x, uStreakFades[i].y, v);
+    color = mix(color, uStreakColors[i], uStreakAlphas[i] * band * fade);
+  }
 
   // Dither against banding in the dark tones.
   color += (hash(gl_FragCoord.xy) - 0.5) / 255.0;

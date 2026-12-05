@@ -1,6 +1,6 @@
 import fragmentSource from "./shader.frag.glsl?raw";
 import vertexSource from "./shader.vert.glsl?raw";
-import { type Band, shaderParams } from "./params";
+import { shaderParams } from "./params";
 
 type GL = WebGL2RenderingContext | WebGLRenderingContext;
 
@@ -11,8 +11,6 @@ export type ShaderRenderer = {
 
 const rgb = (hex: string) =>
   [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
-
-const bandVector = ({ from, peak, to }: Band) => [from, peak, to];
 
 export function createRenderer(
   canvas: HTMLCanvasElement,
@@ -28,11 +26,11 @@ export function createRenderer(
     canvas.getContext("webgl2", options) ?? canvas.getContext("webgl", options);
   if (!gl) return null;
 
-  const { base, light, shadow, wave } = shaderParams;
+  const { base, streaks, wave } = shaderParams;
   const program = link(
     gl,
     vertexSource,
-    `#define STOP_COUNT ${base.stops.length}\n${fragmentSource}`,
+    `#define STOP_COUNT ${base.stops.length}\n#define STREAK_COUNT ${streaks.length}\n${fragmentSource}`,
   );
   if (!program) return null;
   gl.useProgram(program);
@@ -57,16 +55,30 @@ export function createRenderer(
     base.stops.map(({ at }) => at),
   );
   gl.uniform1f(uniform("uBaseAngle"), base.angle);
-  gl.uniform1f(uniform("uStreakAngle"), shaderParams.streakAngle);
-  for (const [prefix, streak] of [
-    ["uLight", light],
-    ["uShadow", shadow],
-  ] as const) {
-    gl.uniform3fv(uniform(`${prefix}Color`), rgb(streak.color));
-    gl.uniform1f(uniform(`${prefix}Alpha`), streak.alpha);
-    gl.uniform3fv(uniform(`${prefix}Band`), bandVector(streak.band));
-  }
-  gl.uniform2f(uniform("uLightMask"), light.mask.from, light.mask.to);
+  gl.uniform3fv(
+    uniform("uStreakColors"),
+    streaks.flatMap(({ color }) => rgb(color)),
+  );
+  gl.uniform1fv(
+    uniform("uStreakAlphas"),
+    streaks.map(({ alpha }) => alpha),
+  );
+  gl.uniform1fv(
+    uniform("uStreakAngles"),
+    streaks.map(({ angle }) => angle),
+  );
+  gl.uniform1fv(
+    uniform("uStreakCenters"),
+    streaks.map(({ center }) => center),
+  );
+  gl.uniform2fv(
+    uniform("uStreakWidths"),
+    streaks.flatMap(({ width }) => [width.before, width.after]),
+  );
+  gl.uniform2fv(
+    uniform("uStreakFades"),
+    streaks.flatMap(({ fade }) => [fade.from, fade.to]),
+  );
   gl.uniform1f(uniform("uWaveScale"), wave.scale);
   gl.uniform1f(uniform("uWaveOrbit"), wave.orbit);
   gl.uniform1f(uniform("uBaseSway"), wave.baseSway);

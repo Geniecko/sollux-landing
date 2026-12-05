@@ -1,5 +1,5 @@
 ---
-import { fallbackGradients } from "../../scripts/shader/fallback";
+import { fallback } from "../../scripts/shader/fallback";
 import Button from "../ui/Button.astro";
 import Container from "../ui/Container.astro";
 ---
@@ -9,11 +9,11 @@ import Container from "../ui/Container.astro";
   data-visual="shader"
   class="relative isolate flex min-h-140 w-full flex-col justify-center overflow-hidden bg-ink py-16 lg:aspect-1920/835 lg:min-h-160"
 >
-  <div
-    aria-hidden="true"
-    class="shader-fallback absolute inset-0 -z-10"
-    style={fallbackGradients}
-  ></div>
+  <div aria-hidden="true" class="absolute inset-0 -z-10" style={fallback.base}>
+    {fallback.streaks.map((layer) => (
+      <div class="absolute inset-0" style={layer} />
+    ))}
+  </div>
   <canvas
     data-shader
     aria-hidden="true"
@@ -38,28 +38,6 @@ import Container from "../ui/Container.astro";
     </Container>
   </div>
 </section>
-
-<style>
-  .shader-fallback {
-    background: var(--base);
-  }
-
-  .shader-fallback::before,
-  .shader-fallback::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-  }
-
-  .shader-fallback::before {
-    background: var(--light);
-    mask-image: var(--light-mask);
-  }
-
-  .shader-fallback::after {
-    background: var(--shadow);
-  }
-</style>
 
 <script>
   import { initShaderBackground } from "../../scripts/shader/shader-background";
