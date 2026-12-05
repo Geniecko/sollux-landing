@@ -12,15 +12,13 @@ const { count, class: className, ...attrs } = Astro.props;
       type="button"
       aria-label={`Pokaż slajd ${index + 1}`}
       aria-current={index === 0 ? "true" : undefined}
-      class="w-16 py-2.75"
+      data-progress-segment
+      class="group w-16 py-5.25 md:py-2.75"
     >
       <span class="block h-0.5 overflow-hidden bg-line/50">
         <span
           data-progress-fill
-          class:list={[
-            "block size-full origin-left bg-accent",
-            index === 0 ? "scale-x-100" : "scale-x-0",
-          ]}
+          class="block size-full origin-left scale-x-0 bg-accent group-aria-[current=true]:scale-x-100"
         />
       </span>
     </button>
