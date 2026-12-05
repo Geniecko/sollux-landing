@@ -1,0 +1,71 @@
+---
+import Button from "../ui/Button.astro";
+import Container from "../ui/Container.astro";
+---
+
+<section
+  aria-labelledby="shader-title"
+  data-visual="shader"
+  class="relative isolate flex min-h-140 w-full flex-col justify-center overflow-hidden bg-ink py-16 lg:aspect-1920/835 lg:min-h-160"
+>
+  <div aria-hidden="true" class="shader-fallback absolute inset-0 -z-10"></div>
+
+  <!-- Container centres itself with auto margins, which would stop it stretching as a flex item. -->
+  <div>
+    <Container class="flex flex-col items-center text-center">
+      <h2 id="shader-title" class="text-shader-title text-[#EDEDF0]">
+        Twoje wnętrze zasługuje na <br class="max-md:hidden" />
+        wyjątkowe światło
+      </h2>
+      <Button variant="accent" href="#" class="mt-10.5">
+        Kup teraz
+      </Button>
+      <p class="text-shader-caption mt-4.5 text-line">
+        Od 119 zł na oficjalnej stronie
+        <br />
+        producenta SOLLUX
+      </p>
+    </Container>
+  </div>
+</section>
+
+<style>
+  /* Colours from docs/design/README.md. At 172deg (fitted to the render) each stop lands where the design places it at 1920 × 835: 38% / 62% are the left / right ends of the middle row, 75% / 86% / 98% the left / centre / right of the bottom edge. */
+  .shader-fallback {
+    background: linear-gradient(
+      172deg,
+      #101011 25%,
+      #171615 38%,
+      #453a1a 62%,
+      #6c581e 75%,
+      #9a7a21 86%,
+      #a17f22 98%
+    );
+  }
+
+  .shader-fallback::before,
+  .shader-fallback::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .shader-fallback::before {
+    background: linear-gradient(
+      45deg,
+      rgb(242 191 37 / 0) 13.7%,
+      rgb(242 191 37 / 0.9) 18.2%,
+      rgb(242 191 37 / 0) 22.7%
+    );
+    mask-image: linear-gradient(to bottom, transparent 65%, #000);
+  }
+
+  .shader-fallback::after {
+    background: linear-gradient(
+      45deg,
+      rgb(16 16 17 / 0) 55.5%,
+      rgb(16 16 17 / 0.8) 59.7%,
+      rgb(16 16 17 / 0) 64%
+    );
+  }
+</style>
