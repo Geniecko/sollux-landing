@@ -1,24 +1,7 @@
 ---
-import { shaderParams } from "../../scripts/shader/params";
+import { fallbackGradients } from "../../scripts/shader/fallback";
 import Button from "../ui/Button.astro";
 import Container from "../ui/Container.astro";
-
-const { base, streakAngle, light, shadow } = shaderParams;
-const percent = (fraction: number) => `${Number((fraction * 100).toFixed(1))}%`;
-const withAlpha = (hex: string, alpha: number) =>
-  hex +
-  Math.round(alpha * 255)
-    .toString(16)
-    .padStart(2, "0");
-const streak = ({ color, alpha, band }: typeof light | typeof shadow) =>
-  `linear-gradient(${streakAngle}deg, ${withAlpha(color, 0)} ${percent(band.from)}, ${withAlpha(color, alpha)} ${percent(band.peak)}, ${withAlpha(color, 0)} ${percent(band.to)})`;
-
-const fallback = {
-  "--base": `linear-gradient(${base.angle}deg, ${base.stops.map(({ color, at }) => `${color} ${percent(at)}`).join(", ")})`,
-  "--light": streak(light),
-  "--light-mask": `linear-gradient(to bottom, transparent ${percent(light.mask.from)}, #000 ${percent(light.mask.to)})`,
-  "--shadow": streak(shadow),
-};
 ---
 
 <section
@@ -29,12 +12,12 @@ const fallback = {
   <div
     aria-hidden="true"
     class="shader-fallback absolute inset-0 -z-10"
-    style={fallback}
+    style={fallbackGradients}
   ></div>
   <canvas
     data-shader
     aria-hidden="true"
-    class="absolute inset-0 -z-10 size-full opacity-0 transition-opacity duration-800 ease-in-out data-ready:opacity-100"
+    class="absolute inset-0 -z-10 size-full opacity-0 transition-opacity duration-800 ease-in-out motion-reduce:transition-none data-ready:opacity-100"
   ></canvas>
 
   <!-- Container centres itself with auto margins, which would stop it stretching as a flex item. -->

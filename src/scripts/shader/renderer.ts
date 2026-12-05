@@ -58,17 +58,22 @@ export function createRenderer(
   );
   gl.uniform1f(uniform("uBaseAngle"), base.angle);
   gl.uniform1f(uniform("uStreakAngle"), shaderParams.streakAngle);
-  gl.uniform3fv(uniform("uLightColor"), rgb(light.color));
-  gl.uniform1f(uniform("uLightAlpha"), light.alpha);
-  gl.uniform3fv(uniform("uLightBand"), bandVector(light.band));
+  for (const [prefix, streak] of [
+    ["uLight", light],
+    ["uShadow", shadow],
+  ] as const) {
+    gl.uniform3fv(uniform(`${prefix}Color`), rgb(streak.color));
+    gl.uniform1f(uniform(`${prefix}Alpha`), streak.alpha);
+    gl.uniform3fv(uniform(`${prefix}Band`), bandVector(streak.band));
+  }
   gl.uniform2f(uniform("uLightMask"), light.mask.from, light.mask.to);
-  gl.uniform3fv(uniform("uShadowColor"), rgb(shadow.color));
-  gl.uniform1f(uniform("uShadowAlpha"), shadow.alpha);
-  gl.uniform3fv(uniform("uShadowBand"), bandVector(shadow.band));
-  gl.uniform3f(uniform("uWave"), wave.scale, wave.base, wave.streaks);
+  gl.uniform1f(uniform("uWaveScale"), wave.scale);
+  gl.uniform1f(uniform("uWaveOrbit"), wave.orbit);
+  gl.uniform1f(uniform("uBaseSway"), wave.baseSway);
+  gl.uniform1f(uniform("uStreakSway"), wave.streakSway);
 
-  const resolution = uniform("uResolution");
-  const phase = uniform("uPhase");
+  const resolutionLocation = uniform("uResolution");
+  const phaseLocation = uniform("uPhase");
 
   return {
     resize(cssWidth, cssHeight) {
@@ -76,10 +81,10 @@ export function createRenderer(
       canvas.width = Math.max(1, Math.round(cssWidth * ratio));
       canvas.height = Math.max(1, Math.round(cssHeight * ratio));
       gl.viewport(0, 0, canvas.width, canvas.height);
-      gl.uniform2f(resolution, canvas.width, canvas.height);
+      gl.uniform2f(resolutionLocation, canvas.width, canvas.height);
     },
-    draw(value) {
-      gl.uniform1f(phase, value);
+    draw(phase) {
+      gl.uniform1f(phaseLocation, phase);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     },
   };

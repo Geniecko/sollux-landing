@@ -1,8 +1,8 @@
 export type Band = { from: number; peak: number; to: number };
 
 // Colours from docs/design/README.md ("Tło jako baza dla shadera WebGL"). Positions are fractions of a CSS
-// linear-gradient line at the given angle, fitted to the render at 1920 × 835. ShaderSection builds the CSS
-// fallback from the same values: it is the shader's picture without the sway.
+// linear-gradient line at the given angle, fitted to the render at 1920 × 835. The CSS fallback is built from
+// the same values (fallback.ts): it is the shader's picture without the sway.
 export const shaderParams = {
   cycleSeconds: 24,
   maxPixelRatio: 1.5,
@@ -30,8 +30,7 @@ export const shaderParams = {
     alpha: 0.8,
     band: { from: 0.555, peak: 0.597, to: 0.64 } satisfies Band,
   },
-  // Noise frequency across the section height, and how far the gradient and the streaks sway (gradient-line fractions).
-  wave: { scale: 1.2, base: 0.06, streaks: 0.05 },
+  // Noise frequency across the section height; the radius of the circle the noise is sampled along once per
+  // cycle (with cycleSeconds it sets the speed); how far the gradient and the streaks sway (gradient-line fractions).
+  wave: { scale: 1.2, orbit: 0.6, baseSway: 0.06, streakSway: 0.05 },
 } as const;
-
-export type ShaderParams = typeof shaderParams;

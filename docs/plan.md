@@ -97,7 +97,7 @@ Plan budowy landingu SOLLUX w Astro (SSG) + Tailwind CSS 4, uzgodniony na sesji 
 
 - **Reguła z briefu:** animujemy tylko `transform` i `opacity`. Jedyny wyjątek (rozstrzygnięcie w `docs/brief.md`) to `transition: color` tekstu, ikon i logo w Nagłówku. Tła Nagłówka i czarnego przycisku zmieniają się przez warstwę z `opacity`.
 - **Hover:**
-  - Nagłówek: włącza go hover całego Nagłówka albo `:focus-within`, tylko przy `@media (hover: hover)` (focus zawsze);
+  - Nagłówek: włącza go hover całego Nagłówka, tylko przy `@media (hover: hover)`, albo widoczny focus w Nagłówku (`:has(:focus-visible)`, zawsze). Nie `:focus-within`: stuknięty link i hamburger po zamknięciu menu zostają z focusem, więc na dotyku pasek zostałby biały;
   - Kafelek: Mockup skaluje się jako całość, razem z Gradientami wygaszającymi; tło i tekst Kafelka stoją. Działa tylko przy `(hover: hover)`.
 - **Wydajność skalowania Mockupu:** warstwa Mockupu musi być osobną warstwą kompozytora. Obrazy dostają rozmiary dopasowane do wyświetlania (`astro:assets` z `widths` / `sizes`, z zapasem na `scale(1.1)` i DPR 2). Przed zamknięciem fazy 3 sprawdzamy w panelu Performance, że hover nie wywołuje paintu w każdej klatce, także przy maskach w Kafelku SOLLUX SMART.
 - **Slider:**
@@ -315,7 +315,7 @@ Każdy krok to kandydat na jeden ticket. „Zależy od” wskazuje blokery.
 **I1. Hover Nagłówka.** Zależy od: S1.
 
 - Biała warstwa z `opacity` i `transition: color` na tekście, ikonach i logo, 250 ms ease-in-out, synchronicznie.
-- Hover tylko przy `(hover: hover)`; `:focus-within` zawsze.
+- Hover tylko przy `(hover: hover)`; widoczny focus (`:has(:focus-visible)`) zawsze.
 
 **I2. Menu mobilne.** Zależy od: S2.
 

@@ -4,7 +4,6 @@ import { type ShaderRenderer, createRenderer } from "./renderer";
 
 const CYCLE_MS = shaderParams.cycleSeconds * 1000;
 
-// The canvas stays transparent, over the CSS fallback, until its first frame is drawn.
 export function initShaderBackground(canvas: HTMLCanvasElement): void {
   const animate = !prefersReducedMotion();
   let renderer: ShaderRenderer | null = null;
@@ -32,12 +31,12 @@ export function initShaderBackground(canvas: HTMLCanvasElement): void {
     frame = requestAnimationFrame(tick);
   }
 
-  function update() {
-    const run = animate && renderer && nearViewport && !document.hidden;
-    if (run && !frame) {
+  function syncLoop() {
+    const shouldRun = animate && renderer && nearViewport && !document.hidden;
+    if (shouldRun && !frame) {
       lastFrame = undefined;
       frame = requestAnimationFrame(tick);
-    } else if (!run && frame) {
+    } else if (!shouldRun && frame) {
       cancelAnimationFrame(frame);
       frame = 0;
     }
@@ -50,7 +49,7 @@ export function initShaderBackground(canvas: HTMLCanvasElement): void {
         started = true;
         start();
       }
-      update();
+      syncLoop();
     },
     { rootMargin: "200px 0px" },
   ).observe(canvas);
@@ -62,16 +61,16 @@ export function initShaderBackground(canvas: HTMLCanvasElement): void {
     draw();
   }).observe(canvas);
 
-  document.addEventListener("visibilitychange", update);
+  document.addEventListener("visibilitychange", syncLoop);
 
   canvas.addEventListener("webglcontextlost", (event) => {
     event.preventDefault();
     renderer = null;
     canvas.toggleAttribute("data-ready", false);
-    update();
+    syncLoop();
   });
   canvas.addEventListener("webglcontextrestored", () => {
     start();
-    update();
+    syncLoop();
   });
 }

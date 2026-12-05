@@ -22,7 +22,10 @@ uniform vec3 uShadowColor;
 uniform float uShadowAlpha;
 uniform vec3 uShadowBand;
 
-uniform vec3 uWave;
+uniform float uWaveScale;
+uniform float uWaveOrbit;
+uniform float uBaseSway;
+uniform float uStreakSway;
 
 // Hash without Sine, Dave Hoskins (MIT).
 float hash(vec2 p) {
@@ -44,7 +47,7 @@ float noise(vec2 p) {
 
 // Sampling along a circle in noise space makes the motion repeat seamlessly once per cycle.
 float wave(vec2 p, vec2 seed) {
-  vec2 orbit = 0.6 * vec2(cos(uPhase), sin(uPhase));
+  vec2 orbit = uWaveOrbit * vec2(cos(uPhase), sin(uPhase));
   float slow = noise(p + seed + orbit);
   float fine = noise(p * 2.0 + seed.yx - orbit);
   return (slow * 0.75 + fine * 0.25) * 2.0 - 1.0;
@@ -73,17 +76,17 @@ float band(float t, vec3 b) {
 
 void main() {
   vec2 px = vec2(gl_FragCoord.x, uResolution.y - gl_FragCoord.y);
-  vec2 p = px / uResolution.y * uWave.x;
+  vec2 p = px / uResolution.y * uWaveScale;
 
-  float base = gradientPosition(px, uBaseAngle) + uWave.y * wave(p, vec2(0.0));
+  float base = gradientPosition(px, uBaseAngle) + uBaseSway * wave(p, vec2(0.0));
   vec3 color = ramp(base);
 
   float streak = gradientPosition(px, uStreakAngle);
-  float light = band(streak + uWave.z * wave(p, vec2(17.3, 4.1)), uLightBand);
+  float light = band(streak + uStreakSway * wave(p, vec2(17.3, 4.1)), uLightBand);
   float mask = clamp((px.y / uResolution.y - uLightMask.x) / (uLightMask.y - uLightMask.x), 0.0, 1.0);
   color = mix(color, uLightColor, uLightAlpha * light * mask);
 
-  float shadow = band(streak + uWave.z * wave(p, vec2(-9.7, 31.2)), uShadowBand);
+  float shadow = band(streak + uStreakSway * wave(p, vec2(-9.7, 31.2)), uShadowBand);
   color = mix(color, uShadowColor, uShadowAlpha * shadow);
 
   // Dither against banding in the dark tones.
