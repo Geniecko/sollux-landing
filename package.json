@@ -18,7 +18,8 @@
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier . --write",
-    "format:check": "prettier . --check"
+    "format:check": "prettier . --check",
+    "browsers": "node tests/browsers/browsers.ts"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
