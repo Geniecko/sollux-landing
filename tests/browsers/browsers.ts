@@ -22,6 +22,7 @@ const VIEWPORTS = [
   { width: 2560, height: 1440 },
 ];
 const CONTAINER_MAX = 1600;
+const INK = "rgb(16, 16, 17)";
 const OUTPUT_DIR = `${ROOT}tests/browsers/output/`;
 const PREVIEW_PORT = 4333;
 
@@ -77,16 +78,23 @@ async function loadImages(page: Page) {
 async function checkLayout(page: Page, width: number) {
   const layout = await page.evaluate(() => ({
     scrollWidth: document.documentElement.scrollWidth,
+    // Kontener has no data hook; its max-width class is the one thing that identifies it.
     containers: [
       ...document.querySelectorAll<HTMLElement>('[class*="max-w-[1600px]"]'),
-    ].map((element) => {
-      const style = getComputedStyle(element);
-      return (
-        element.getBoundingClientRect().width -
-        parseFloat(style.paddingLeft) -
-        parseFloat(style.paddingRight)
-      );
-    }),
+    ]
+      .filter((element) => element.offsetParent)
+      .map((element) => {
+        const style = getComputedStyle(element);
+        const box = element.getBoundingClientRect();
+        return {
+          content:
+            box.width -
+            parseFloat(style.paddingLeft) -
+            parseFloat(style.paddingRight),
+          left: box.left,
+          right: document.documentElement.clientWidth - box.right,
+        };
+      }),
     sections: [
       ...document.querySelectorAll<HTMLElement>(
         "[data-hero-slider], main > section, footer",
@@ -97,11 +105,22 @@ async function checkLayout(page: Page, width: number) {
     layout.scrollWidth <= width,
     `page is ${layout.scrollWidth}px wide, viewport ${width}px`,
   );
-  const widest = Math.max(...layout.containers);
-  expect(
-    widest <= CONTAINER_MAX,
-    `a Kontener is ${widest}px wide, more than ${CONTAINER_MAX}px`,
-  );
+  for (const { content, left, right } of layout.containers) {
+    expect(
+      content <= CONTAINER_MAX,
+      `a Kontener is ${content}px wide, more than ${CONTAINER_MAX}px`,
+    );
+    expect(
+      Math.abs(left - right) <= 1,
+      `a Kontener is off centre (${left}px left, ${right}px right)`,
+    );
+    // Above 1600 px plus padding, content stops growing at exactly the Kontener width.
+    if (width >= CONTAINER_MAX + 32)
+      expect(
+        Math.round(content) === CONTAINER_MAX,
+        `a Kontener is ${content}px wide at ${width}px, not ${CONTAINER_MAX}px`,
+      );
+  }
   const narrowest = Math.min(...layout.sections);
   expect(
     narrowest === width,
@@ -253,16 +272,21 @@ async function interactions(browser: Browser, name: string, url: string) {
       await toggle.click();
       await dialog.locator("nav a").first().click();
       await dialog.waitFor({ state: "hidden" });
+      await poll(
+        () => toggle.getAttribute("aria-expanded"),
+        (value) => value === "false",
+        (value) => `aria-expanded is ${value} after following a link`,
+      );
     }),
   );
 
-  await run("Slider changes Slide on swipe", () =>
+  await run("Slider changes Slajd on swipe", () =>
     withPage(phone, { hasTouch: true }, async (page) => {
-      expect((await activeSlide(page)) === 0, "Slide 1 is not active at start");
+      expect((await activeSlide(page)) === 0, "Slajd 1 is not active at start");
       await swipeLeft(page, name);
       expect(
         (await activeSlide(page)) === 1,
-        "swipe left did not show Slide 2",
+        "swipe left did not show Slajd 2",
       );
       await page.waitForTimeout(1000);
       await shot(page, "slide-2");
@@ -280,7 +304,7 @@ async function interactions(browser: Browser, name: string, url: string) {
             ).opacity,
             color: getComputedStyle(document.querySelector("header")!).color,
           })),
-        ({ layer, color }) => layer === "1" && color === "rgb(16, 16, 17)",
+        ({ layer, color }) => layer === "1" && color === INK,
         ({ layer, color }) => `white layer opacity ${layer}, text ${color}`,
       );
       await shot(page.locator("header"), "header-hover");

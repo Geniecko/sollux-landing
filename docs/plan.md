@@ -159,7 +159,7 @@ Plan budowy landingu SOLLUX w Astro (SSG) + Tailwind CSS 4, uzgodniony na sesji 
 - **Domknięcie:** Lighthouse ≥ 95 we wszystkich kategoriach (na `astro preview`) i audyt axe.
 - **Audyt axe (Playwright, lokalnie, nie w CI):** `npm run a11y` przy 360, 768, 1024, 1280 i 1920 px, na Slajdzie 1, Slajdzie 2 i z otwartym menu mobilnym; reguły WCAG 2.2 A/AA i best practices. Kończy się błędem przy każdym naruszeniu.
 - **Lighthouse (lokalnie, nie w CI):** `npm run lighthouse`, profil mobile i desktop na `astro preview`; kończy się błędem, gdy kategoria ma mniej niż 95.
-- **Przegląd przeglądarek (Playwright, lokalnie, nie w CI):** `npm run browsers` w Chromium, WebKit i Firefox przy 360, 768, 1024, 1280, 1536, 1920 i 2560 px: zrzuty całej strony, sprawdzenie układu (brak przewijania w poziomie, Kontener ≤ 1600, Sekcje na całą szerokość) i interakcji (menu mobilne, swipe z emulacją dotyku, hover Nagłówka i Kafelka, shader i jego fallback). Kończy się błędem przy każdym niezaliczonym sprawdzeniu. Dodany w #10.
+- **Przegląd przeglądarek (Playwright, lokalnie, nie w CI):** `npm run browsers` w Chromium, WebKit i Firefox przy 360, 768, 1024, 1280, 1536, 1920 i 2560 px: zrzuty całej strony, sprawdzenie układu (brak przewijania w poziomie, Kontener ≤ 1600, Sekcje na całą szerokość) i interakcji (menu mobilne, swipe z emulacją dotyku, hover Nagłówka i Kafelka, shader i jego fallback). Kończy się błędem przy każdym niezaliczonym sprawdzeniu.
 
 ### Workflow
 
