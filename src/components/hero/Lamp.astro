@@ -2,18 +2,33 @@
 import type { ImageMetadata } from "astro";
 import { Picture } from "astro:assets";
 
+// The Dyfuzor's ellipse in the PNG's pixels: it centres and orients the warm gradient; the mask cuts the exact shape.
+type Glow = { cx: number; cy: number; a: number; b: number; angle: number };
+
 type Props = {
   image: ImageMetadata;
+  diffuser: ImageMetadata;
+  glow: Glow;
   left: string;
   top: string;
   width: string;
 };
 
-const { image, left, top, width } = Astro.props;
+const { image, diffuser, glow, left, top, width } = Astro.props;
+
+const percent = (value: number, of: number) => `${(value / of) * 100}%`;
+const glowStyle = {
+  left: percent(glow.cx - glow.a, image.width),
+  top: percent(glow.cy - glow.b, image.height),
+  width: percent(2 * glow.a, image.width),
+  height: percent(2 * glow.b, image.height),
+  rotate: `${glow.angle}deg`,
+};
+const lightStyle = { "mask-image": `url(${diffuser.src})` };
 ---
 
 <div class="absolute" style={{ left, top, width }}>
-  <div data-lamp>
+  <div data-lamp class="lamp relative">
     <Picture
       src={image}
       alt=""
@@ -21,5 +36,44 @@ const { image, left, top, width } = Astro.props;
       priority
       class="block h-auto w-full"
     />
+    <div aria-hidden="true" data-lamp-light class="light" style={lightStyle}>
+      <div style={glowStyle}></div>
+    </div>
+    <div aria-hidden="true" class="light light-hover" style={lightStyle}>
+      <div style={glowStyle}></div>
+    </div>
   </div>
 </div>
+
+<style>
+  .light {
+    position: absolute;
+    inset: 0;
+    mask-size: 100% 100%;
+    background: #ffd59a;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Larger than the ellipse so the gradient covers the whole mask, which reaches a little past it on Lampa 3. */
+  .light > div {
+    position: absolute;
+    scale: 1.3;
+    background: radial-gradient(
+      closest-side,
+      #fff6e6 0%,
+      #ffe7bd 60%,
+      #ffd59a 100%
+    );
+  }
+
+  .light-hover {
+    transition: opacity 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  @media (hover: hover) {
+    .lamp:hover .light-hover {
+      opacity: 1;
+    }
+  }
+</style>

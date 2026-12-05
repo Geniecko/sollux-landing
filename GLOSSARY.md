@@ -44,7 +44,13 @@ _Avoid_: baner
 Prostokąt 16:9 **Slajdu** 1, w którego współrzędnych procentowych stoją **Lampy**.
 
 **Lampa**:
-Pojedynczy produkt na **Scenie**, osobny element strony przygotowany pod późniejszą animację.
+Pojedynczy produkt na **Scenie**, osobny element strony. Wchodzi po załadowaniu, lewituje, a jej **Dyfuzor** zapala się sam i na hover.
+Kod: `Lamp`
+
+**Dyfuzor**:
+Świecąca tarcza **Lampy**. Zapala się ciepłą barwą w kształcie wyciętym z PNG Lampy, bez poświaty wokół.
+Kod: `diffuser`
+_Avoid_: klosz (to cała obudowa), elipsa, poświata
 
 **Pasek postępu**:
 Rząd segmentów na dole **Hero**, po jednym na **Slajd**. Segment aktywnego Slajdu wypełnia się przez czas jego wyświetlania.

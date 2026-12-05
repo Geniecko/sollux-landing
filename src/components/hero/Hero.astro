@@ -38,10 +38,11 @@ import TrustmateBadge from "./TrustmateBadge.astro";
     </div>
   </div>
 
-  <!-- Container centres itself with auto margins, which would stop it stretching as a flex item. -->
-  <div>
+  <!-- Container centres itself with auto margins, which would stop it stretching as a flex item.
+       Its box covers Lamps, so only the content's items take the pointer and the Lamps keep their hover. -->
+  <div class="pointer-events-none">
     <Container class="pb-16 md:px-20 md:pb-28 lg:px-34 lg:py-16">
-      <div class="flex flex-col items-start gap-8">
+      <div class="flex flex-col items-start gap-8 *:pointer-events-auto">
         <div class="flex flex-col gap-4 text-white">
           <p class="text-lead">Bestsellery SOLLUX</p>
           <h1 id="hero-title" class="text-hero">

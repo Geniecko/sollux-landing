@@ -34,6 +34,18 @@ Po najechaniu kursorem na menu tło zmienia się na czyste białe, a elementy na
 
 Miejsce: hero, lampy na głównym banerze. Każda lampa musi być dodana jako osobny element. Musi zostać przygotowania pod późniejszą animacje, która będzie realizowana na końcu projektu.
 
+Animacja (decyzja właściciela projektu, ticket #7, po porównaniu wariantów na prototypie):
+
+- Wejście: raz, po załadowaniu strony. Lampy pojawiają się kolejno co 150 ms: `opacity` 0 → 1 i przesunięcie 24 px → 0, 700 ms, ease-in-out. Po powrocie Slidera na Slajd 1 wejście się nie powtarza.
+- Lewitowanie: ciągła pętla, przesunięcie 0 → −6 px → 0, cykl 6 s, ease-in-out, każda Lampa przesunięta w fazie o 2 s.
+- Zapalanie dyfuzora (świecącej tarczy Lampy), bez poświaty wokół Lampy: dyfuzor przybiera ciepłą barwę (gradient `#fff6e6` → `#ffe7bd` → `#ffd59a`). Kształt to maska wycięta z PNG Lampy (`lampa{1,2,3}_dyfuzor.png`).
+  - Samo: każda Lampa losowo i niezależnie. Ciemna 1,5–6 s (pierwszy raz po 0,5–4 s), zapala się 0,8–1,2 s, świeci 1–3,5 s, gaśnie 1,1–1,5 s, ease-in-out.
+  - Hover na Lampie (tylko `(hover: hover)`): dyfuzor zapala się w 250 ms ease-in-out i gaśnie tak samo po zjechaniu kursora. Bez powiększenia Lampy.
+- Animowane są tylko `transform` i `opacity` wewnętrznego elementu Lampy i warstw światła.
+- `prefers-reduced-motion`: bez wejścia, lewitowania i samoczynnego zapalania; zapalanie na hover zostaje (to zmiana światła, nie ruch).
+- Wyjątek od limitu 500–800 ms: lewitowanie (pętla 6 s) i samoczynne zapalanie oraz gaszenie (do 1,5 s) są dłuższe, bo to ciągły, spokojny ruch tła, a nie reakcja na działanie użytkownika.
+- Odrzucone: paralaksa za kursorem, paralaksa przy scrollu, powiększenie na hover, mruganie, zapalanie z migotaniem, gaszenie z opóźnieniem po hoverze, gaszenie przez bursztyn. Prototyp: gałąź `prototype/7-animacja-lamp`.
+
 ### 04 Slider
 
 Miejsce: dolna część hero, paginacja slidera.
