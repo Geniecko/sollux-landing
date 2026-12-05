@@ -17,7 +17,7 @@ const { eyebrow, title, cta, href, text, size, class: className } = Astro.props;
 <article
   class:list={[
     "group/tile relative isolate hover:**:data-hover-layer:opacity-100 flex h-120 flex-col justify-end overflow-hidden rounded-3xl md:aspect-936/518 md:h-auto",
-    size === "narrow" && "lg:aspect-648/518",
+    size === "narrow" && "xl:aspect-648/518",
     text === "white" ? "text-white" : "text-ink",
     className,
   ]}

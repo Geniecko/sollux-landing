@@ -42,6 +42,14 @@ const lamps = [
 const SCENE_WIDTH = 1920;
 const SCENE_HEIGHT = 1080;
 const percent = (value: number, of: number) => `${(value / of) * 100}%`;
+const round = (value: number) => Number(value.toFixed(4));
+
+// The lamp's share of the Scene, which covers the Hero from lg and spans the lamps' 1083 px bounding box below it (see .scene).
+const lampSizes = (imageWidth: number) =>
+  [
+    `(min-width: 64rem) max(${round((imageWidth / SCENE_WIDTH) * 100)}vw, ${round(((imageWidth / SCENE_WIDTH) * 100 * 16) / 9)}vh)`,
+    `calc((100vw - 2rem) * ${round(imageWidth / 1083)})`,
+  ].join(", ");
 ---
 
 <div class:list={["slide-1", className]} {...attrs}>
@@ -55,6 +63,7 @@ const percent = (value: number, of: number) => `${(value / of) * 100}%`;
         left={percent(x, SCENE_WIDTH)}
         top={percent(y, SCENE_HEIGHT)}
         width={percent(image.width, SCENE_WIDTH)}
+        sizes={lampSizes(image.width)}
       />
     ))}
   </div>

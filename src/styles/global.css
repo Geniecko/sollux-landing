@@ -56,6 +56,14 @@
   --text-fine--font-weight: 500;
 }
 
+/* For controls over the Slides, whose backdrop runs from light to dark: one of the two rings always stands out (docs/plan.md, "Dostępność"). */
+@utility focus-ring-two-tone {
+  &:focus-visible {
+    outline-color: var(--color-white);
+    box-shadow: 0 0 0 2px var(--color-ink);
+  }
+}
+
 @layer base {
   body {
     background-color: var(--color-white);

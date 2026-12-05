@@ -38,6 +38,8 @@ npm run build     # statyczna strona w dist/
 npm run preview   # serwuje dist/ pod http://localhost:4321
 ```
 
+Docelowa domena `https://sollux.pl` jest ustawiona jako `site` w `astro.config.mjs`. Z niej powstają absolutne URL-e w canonical, Open Graph i danych strukturalnych oraz `sitemap-index.xml` i `robots.txt` w `dist/`. Przy innej domenie wystarczy zmienić `site`.
+
 ## Jakość kodu
 
 | Polecenie              | Co robi                                                    |
@@ -100,3 +102,23 @@ Pliki trafiają do `tests/visual/output/` (katalog jest w `.gitignore`):
 - `<sekcja>.json`: rozmiary zrzutu i renderu, liczba różnych pikseli i ich procent.
 
 Procent różnych pikseli jest też wypisywany w konsoli. Próg ok. 3% jest orientacyjny i nie blokuje: fonty zawsze renderują się trochę inaczej, więc rozstrzyga przegląd wzrokowy.
+
+## Audyt dostępności
+
+`npm run a11y` uruchamia axe (`@axe-core/playwright`) na zbudowanej stronie przy szerokościach 360, 768, 1024, 1280 i 1920 px: na Slajdzie 1, na Slajdzie 2 i (poniżej 1280 px) z otwartym menu mobilnym. Sprawdza reguły WCAG 2.2 A/AA i best practices, wypisuje naruszenia z selektorami i kończy się błędem, jeśli jakieś znajdzie. Działa lokalnie, nie w CI, i potrzebuje Chromium z Playwrighta (patrz wyżej).
+
+```sh
+npm run a11y                                  # build + astro preview na porcie 4331
+npm run a11y -- --url http://localhost:4321/  # na już działającym serwerze
+```
+
+axe nie ocenia kontrastu tekstu na obrazach i gradientach (Hero, Kafelki, Sekcja shader) i zgłasza go jako „incomplete”. Te miejsca są zmierzone ręcznie, a wyniki i wyjątki są w `docs/plan.md`, w sekcji „Dostępność”.
+
+## Lighthouse
+
+`npm run lighthouse` mierzy zbudowaną stronę Lighthouse'em dwa razy: w profilu mobile (domyślny, emulacja średniego telefonu i wolnego 4G) i desktop. Wypisuje wyniki kategorii i metryki (FCP, LCP, TBT, CLS, Speed Index) i kończy się błędem, gdy któraś kategoria ma mniej niż 95. Pełne raporty HTML trafiają do `tests/lighthouse/output/` (katalog jest w `.gitignore`). Działa lokalnie, nie w CI.
+
+```sh
+npm run lighthouse                                  # build + astro preview na porcie 4332
+npm run lighthouse -- --url http://localhost:4321/  # na już działającym serwerze
+```

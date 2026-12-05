@@ -25,3 +25,6 @@ pnpm-debug.log*
 
 # visual comparison output (npm run visual)
 tests/visual/output/
+
+# Lighthouse reports (npm run lighthouse)
+tests/lighthouse/output/

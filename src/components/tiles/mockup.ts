@@ -32,10 +32,10 @@ export function unrotatedRect(
 }
 
 const HOVER_SCALE = 1.1;
-const LARGEST_SCALE = (1023 - 32) / 936;
+const LARGEST_SCALE = (1279 - 32) / 936;
 
-// Canvas scale per layout, matching MockupCanvas: tile width over its 1584 px of design row (lg),
-// tile height over 518 (md–lg), and the focus fitted to the tile width, capped at the 480 px tile (below md).
+// Canvas scale per layout, matching MockupCanvas: tile width over its 1584 px of design row (xl),
+// tile height over 518 (md–xl), and the focus fitted to the tile width, capped at the 480 px tile (below md).
 export function mockupImage(
   designWidth: number,
   focusWidth: number,
@@ -46,7 +46,7 @@ export function mockupImage(
   const round = (value: number) => Number(value.toFixed(4));
   const sizes = [
     `(min-width: 1632px) ${Math.round(width)}px`,
-    `(min-width: 1024px) calc((100vw - 48px) * ${round(width / 1584)})`,
+    `(min-width: 1280px) calc((100vw - 48px) * ${round(width / 1584)})`,
     `(min-width: 768px) calc((100vw - 32px) * ${round(width / 936)})`,
     `(min-width: ${Math.round(32 + mobileCap * focusWidth)}px) ${Math.round(width * mobileCap)}px`,
     `calc((100vw - 32px) * ${round(width / focusWidth)})`,
