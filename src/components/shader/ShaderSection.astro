@@ -1,6 +1,24 @@
 ---
+import { shaderParams } from "../../scripts/shader/params";
 import Button from "../ui/Button.astro";
 import Container from "../ui/Container.astro";
+
+const { base, streakAngle, light, shadow } = shaderParams;
+const percent = (fraction: number) => `${Number((fraction * 100).toFixed(1))}%`;
+const withAlpha = (hex: string, alpha: number) =>
+  hex +
+  Math.round(alpha * 255)
+    .toString(16)
+    .padStart(2, "0");
+const streak = ({ color, alpha, band }: typeof light | typeof shadow) =>
+  `linear-gradient(${streakAngle}deg, ${withAlpha(color, 0)} ${percent(band.from)}, ${withAlpha(color, alpha)} ${percent(band.peak)}, ${withAlpha(color, 0)} ${percent(band.to)})`;
+
+const fallback = {
+  "--base": `linear-gradient(${base.angle}deg, ${base.stops.map(({ color, at }) => `${color} ${percent(at)}`).join(", ")})`,
+  "--light": streak(light),
+  "--light-mask": `linear-gradient(to bottom, transparent ${percent(light.mask.from)}, #000 ${percent(light.mask.to)})`,
+  "--shadow": streak(shadow),
+};
 ---
 
 <section
@@ -8,7 +26,16 @@ import Container from "../ui/Container.astro";
   data-visual="shader"
   class="relative isolate flex min-h-140 w-full flex-col justify-center overflow-hidden bg-ink py-16 lg:aspect-1920/835 lg:min-h-160"
 >
-  <div aria-hidden="true" class="shader-fallback absolute inset-0 -z-10"></div>
+  <div
+    aria-hidden="true"
+    class="shader-fallback absolute inset-0 -z-10"
+    style={fallback}
+  ></div>
+  <canvas
+    data-shader
+    aria-hidden="true"
+    class="absolute inset-0 -z-10 size-full opacity-0 transition-opacity duration-800 ease-in-out data-ready:opacity-100"
+  ></canvas>
 
   <!-- Container centres itself with auto margins, which would stop it stretching as a flex item. -->
   <div>
@@ -30,17 +57,8 @@ import Container from "../ui/Container.astro";
 </section>
 
 <style>
-  /* Colours from docs/design/README.md. At 172deg (fitted to the render) each stop lands where the design places it at 1920 × 835: 38% / 62% are the left / right ends of the middle row, 75% / 86% / 98% the left / centre / right of the bottom edge. */
   .shader-fallback {
-    background: linear-gradient(
-      172deg,
-      #101011 25%,
-      #171615 38%,
-      #453a1a 62%,
-      #6c581e 75%,
-      #9a7a21 86%,
-      #a17f22 98%
-    );
+    background: var(--base);
   }
 
   .shader-fallback::before,
@@ -51,21 +69,18 @@ import Container from "../ui/Container.astro";
   }
 
   .shader-fallback::before {
-    background: linear-gradient(
-      45deg,
-      rgb(242 191 37 / 0) 13.7%,
-      rgb(242 191 37 / 0.9) 18.2%,
-      rgb(242 191 37 / 0) 22.7%
-    );
-    mask-image: linear-gradient(to bottom, transparent 65%, #000);
+    background: var(--light);
+    mask-image: var(--light-mask);
   }
 
   .shader-fallback::after {
-    background: linear-gradient(
-      45deg,
-      rgb(16 16 17 / 0) 55.5%,
-      rgb(16 16 17 / 0.8) 59.7%,
-      rgb(16 16 17 / 0) 64%
-    );
+    background: var(--shadow);
   }
 </style>
+
+<script>
+  import { initShaderBackground } from "../../scripts/shader/shader-background";
+
+  const canvas = document.querySelector<HTMLCanvasElement>("[data-shader]");
+  if (canvas) initShaderBackground(canvas);
+</script>
