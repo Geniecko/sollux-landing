@@ -1,4 +1,4 @@
-export type PauseReason = "hover" | "focus" | "hidden";
+export type PauseReason = "press" | "hidden";
 
 export type SliderOptions = {
   count: number;

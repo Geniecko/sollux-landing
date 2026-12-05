@@ -106,7 +106,7 @@ Plan budowy landingu SOLLUX w Astro (SSG) + Tailwind CSS 4, uzgodniony na sesji 
 - **Slider:**
   - treść Hero jest wspólna dla Slajdów;
   - działa w pętli; strzałki i segmenty Paska postępu przełączają Slajd i resetują pasek;
-  - autoplay pauzuje na hover lub focus w Hero i na ukrytej karcie;
+  - autoplay pauzuje tylko wtedy, gdy przycisk myszy jest wciśnięty na Hero, i na ukrytej karcie; hover i focus go nie zatrzymują (decyzja właściciela projektu po #9);
   - bez przycisku pauzy (nie ma go w designie; świadomie akceptujemy, że to jest na granicy WCAG 2.2.2).
 - **Shader:**
   - inicjalizacja przy zbliżeniu do viewportu;
@@ -358,7 +358,7 @@ Każdy krok to kandydat na jeden ticket. „Zależy od” wskazuje blokery.
 
 - Crossfade 600 ms ease-in-out i skalowanie wchodzącego Slajdu 1.05 → 1 w 800 ms ease-out.
 - Segment Paska postępu wypełnia się liniowo przez 3 s (`scaleX`) i resetuje po zmianie.
-- Strzałki i klikalne segmenty; pauza na hover lub focus w Hero i na ukrytej karcie.
+- Strzałki i klikalne segmenty; pauza przy wciśniętym przycisku myszy na Hero i na ukrytej karcie (pierwotnie hover lub focus, zmienione po #9).
 - ARIA; reduced motion według zasad.
 
 **I6. Swipe.** Zależy od: I5.
