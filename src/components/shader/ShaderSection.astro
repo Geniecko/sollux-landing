@@ -8,11 +8,7 @@ import Container from "../ui/Container.astro";
   data-visual="shader"
   class="relative isolate flex min-h-140 w-full flex-col justify-center overflow-hidden bg-ink py-16 lg:aspect-1920/835 lg:min-h-160"
 >
-  <div
-    data-shader-fallback
-    aria-hidden="true"
-    class="shader-fallback absolute inset-0 -z-10"
-  ></div>
+  <div aria-hidden="true" class="shader-fallback absolute inset-0 -z-10"></div>
 
   <!-- Container centres itself with auto margins, which would stop it stretching as a flex item. -->
   <div>
@@ -34,18 +30,16 @@ import Container from "../ui/Container.astro";
 </section>
 
 <style>
-  /* Fitted to docs/design/render/sekcja_03_shader.png: a dark top turning gold towards the bottom right, a soft light streak bottom left and a dark one bottom right. */
+  /* Colours from docs/design/README.md. At 172deg (fitted to the render) each stop lands where the design places it at 1920 × 835: 38% / 62% are the left / right ends of the middle row, 75% / 86% / 98% the left / centre / right of the bottom edge. */
   .shader-fallback {
     background: linear-gradient(
       172deg,
       #101011 25%,
-      #141312 35%,
-      #221e15 45%,
-      #3c3218 55%,
-      #58481c 65%,
-      #765f1f 75%,
-      #967721 85%,
-      #a28022 95%
+      #171615 38%,
+      #453a1a 62%,
+      #6c581e 75%,
+      #9a7a21 86%,
+      #a17f22 98%
     );
   }
 
