@@ -28,3 +28,6 @@ tests/visual/output/
 
 # Lighthouse reports (npm run lighthouse)
 tests/lighthouse/output/
+
+# browser review screenshots (npm run browsers)
+tests/browsers/output/

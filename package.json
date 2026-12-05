@@ -13,6 +13,7 @@
     "check": "astro check",
     "test": "vitest run",
     "visual": "node tests/visual/visual.ts",
+    "browsers": "node tests/browsers/browsers.ts",
     "a11y": "node tests/a11y/a11y.ts",
     "lighthouse": "node tests/lighthouse/lighthouse.ts",
     "lint": "eslint .",
