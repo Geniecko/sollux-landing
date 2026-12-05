@@ -16,13 +16,16 @@ const { eyebrow, title, cta, href, text, size, class: className } = Astro.props;
 
 <article
   class:list={[
-    "relative isolate flex h-120 flex-col justify-end overflow-hidden rounded-3xl md:aspect-936/518 md:h-auto",
+    "group/tile relative isolate hover:**:data-hover-layer:opacity-100 flex h-120 flex-col justify-end overflow-hidden rounded-3xl md:aspect-936/518 md:h-auto",
     size === "narrow" && "lg:aspect-648/518",
     text === "white" ? "text-white" : "text-ink",
     className,
   ]}
 >
-  <div data-mockup class="absolute inset-0 -z-10 @container-size">
+  <div
+    data-mockup
+    class="absolute inset-0 -z-10 transition-transform duration-500 ease-out will-change-transform @container-size group-hover/tile:motion-safe:scale-110"
+  >
     <slot />
   </div>
   <div class="flex flex-col items-start gap-6 p-6 md:p-12">

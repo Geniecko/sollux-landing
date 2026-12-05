@@ -22,11 +22,11 @@ const links = [
 const menuId = "mobile-menu";
 ---
 
-<header class="group/header absolute inset-x-0 top-0 z-10 isolate py-4 text-white has-[[data-mobile-menu][open]]:fixed has-[[data-mobile-menu][open]]:text-ink">
+<header class="group/header absolute inset-x-0 top-0 z-10 isolate py-4 text-white transition-[color] duration-250 ease-in-out hover:text-ink has-focus-visible:text-ink has-[[data-mobile-menu][open]]:fixed has-[[data-mobile-menu][open]]:text-ink has-[[data-mobile-menu][open]]:transition-none">
   <span
     data-hover-layer
     aria-hidden="true"
-    class="absolute inset-0 -z-10 bg-white opacity-0 group-has-[[data-mobile-menu][open]]/header:opacity-100"
+    class="absolute inset-0 -z-10 bg-white opacity-0 transition-opacity duration-250 ease-in-out group-hover/header:opacity-100 group-has-focus-visible/header:opacity-100 group-has-[[data-mobile-menu][open]]/header:opacity-100 group-has-[[data-mobile-menu][open]]/header:transition-none"
   ></span>
   <Container class="flex items-center gap-2 xl:gap-8 2xl:gap-16">
     <IconButton
