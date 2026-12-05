@@ -150,7 +150,7 @@ const colors = [
   ["accent", "#F2BF25"],
   ["line", "#E7E7E7"],
   ["ink-hover", "#4A4A4A"],
-  ["tile-configurator", "#5072AA"],
+  ["tile-configurator", "#72A3F3"],
   ["tile-catalog", "#FDF8EB"],
   ["tile-smart", "#E8E4DF"],
   ["configurator-ring", "#C7DCFF"],

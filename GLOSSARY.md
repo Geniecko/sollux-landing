@@ -79,11 +79,6 @@ _Avoid_: obraz (w opisie hover)
 Przejście od przezroczystości do koloru tła **Kafelka**, którym **Mockup** wtapia się w tło.
 _Avoid_: fade, overlay
 
-**Scrim**:
-Ciemny gradient (`ink` do przezroczystości) pod białym tekstem, który leży na obrazie: pod treścią **Hero** (wspólny dla **Slajdów**) i w **Kafelku** THORO. Daje tekstowi kontrast WCAG AA. Nie należy do **Mockupu**, więc nie skaluje się na hover.
-Kod: `scrim`
-_Avoid_: overlay, cień, przyciemnienie (to osobna warstwa u góry Slajdu 2 pod **Nagłówkiem**), **Gradient wygaszający**
-
 **Sekcja shader**:
 Ciemna **Sekcja** z tłem animowanym w czasie rzeczywistym i statycznym tekstem z przyciskiem „Kup teraz” nad nim.
 Kod: `ShaderSection`
