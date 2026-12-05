@@ -37,6 +37,7 @@ import TrustmateBadge from "./TrustmateBadge.astro";
       ></div>
     </div>
   </div>
+  <div aria-hidden="true" class="hero-scrim absolute inset-0 -z-10"></div>
 
   <!-- Container centres itself with auto margins, which would stop it stretching as a flex item.
        Its box covers Lamps, so only the content's items take the pointer and the Lamps keep their hover. -->
@@ -64,14 +65,14 @@ import TrustmateBadge from "./TrustmateBadge.astro";
       label="Poprzedni slajd"
       variant="ink-20"
       data-slider-prev
-      class="absolute top-1/2 left-4 -translate-y-1/2 lg:left-18"
+      class="focus-ring-two-tone absolute top-1/2 left-4 -translate-y-1/2 lg:left-18"
     />
     <IconButton
       icon={ArrowRightIcon}
       label="Następny slajd"
       variant="ink-20"
       data-slider-next
-      class="absolute top-1/2 right-4 -translate-y-1/2 lg:right-18"
+      class="focus-ring-two-tone absolute top-1/2 right-4 -translate-y-1/2 lg:right-18"
     />
   </div>
 
@@ -98,6 +99,34 @@ import TrustmateBadge from "./TrustmateBadge.astro";
     transition:
       opacity 600ms cubic-bezier(0.4, 0, 0.2, 1),
       transform 800ms cubic-bezier(0, 0, 0.2, 1);
+  }
+
+  /* Darkens the backdrop under the shared content so it stays readable on every Slide: docs/plan.md, "Dostępność". */
+  .hero-scrim {
+    --scrim-alpha: 0.5;
+    background: linear-gradient(
+      to top,
+      rgb(16 16 17 / var(--scrim-alpha)) 22rem,
+      rgb(16 16 17 / calc(var(--scrim-alpha) * 0.6)) 28rem,
+      rgb(16 16 17 / calc(var(--scrim-alpha) * 0.2)) 33rem,
+      transparent 38rem
+    );
+  }
+
+  @media (width >= 64rem) {
+    .hero-scrim {
+      /* The content's left edge: lg:px-34 inside the 1600 px Container. */
+      --content-start: max(8.5rem, 50% - 50rem);
+      background: linear-gradient(
+        to right,
+        rgb(16 16 17 / var(--scrim-alpha)) calc(var(--content-start) + 26rem),
+        rgb(16 16 17 / calc(var(--scrim-alpha) * 0.6))
+          calc(var(--content-start) + 36rem),
+        rgb(16 16 17 / calc(var(--scrim-alpha) * 0.2))
+          calc(var(--content-start) + 46rem),
+        transparent calc(var(--content-start) + 56rem)
+      );
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

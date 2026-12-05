@@ -1,10 +1,9 @@
-import { spawn, spawnSync, type ChildProcess } from "node:child_process";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import pixelmatch from "pixelmatch";
 import pngjs from "pngjs";
 import { chromium } from "playwright";
+import { ROOT, startPreview } from "../preview.ts";
 
 const { PNG } = pngjs;
 
@@ -15,7 +14,6 @@ const SECTIONS: Record<string, string> = {
   stopka: "sekcja_04_stopka.png",
 };
 
-const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const RENDER_DIR = `${ROOT}docs/design/render/`;
 const OUTPUT_DIR = `${ROOT}tests/visual/output/`;
 const VIEWPORT = { width: 1920, height: 1080 };
@@ -67,32 +65,6 @@ function compare(actual: Png, expected: Png): Comparison {
   };
 }
 
-async function startPreview(): Promise<{ url: string; server: ChildProcess }> {
-  const astro = `${ROOT}node_modules/.bin/astro`;
-  const build = spawnSync(astro, ["build"], { cwd: ROOT, stdio: "inherit" });
-  if (build.status !== 0) throw new Error("astro build failed");
-
-  const url = `http://localhost:${PREVIEW_PORT}/`;
-  const server = spawn(
-    astro,
-    ["preview", "--port", String(PREVIEW_PORT), "--ignore-lock"],
-    {
-      cwd: ROOT,
-      stdio: "ignore",
-    },
-  );
-  for (let attempt = 0; attempt < 100; attempt++) {
-    try {
-      if ((await fetch(url)).ok) return { url, server };
-    } catch {
-      // Not listening yet.
-    }
-    await new Promise((resolve) => setTimeout(resolve, 200));
-  }
-  server.kill();
-  throw new Error(`astro preview did not answer on ${url}`);
-}
-
 async function main() {
   const { values, positionals } = parseArgs({
     allowPositionals: true,
@@ -105,7 +77,7 @@ async function main() {
     );
   }
 
-  const preview = values.url ? undefined : await startPreview();
+  const preview = values.url ? undefined : await startPreview(PREVIEW_PORT);
   const url = values.url ?? preview?.url ?? "";
   const browser = await chromium.launch();
   try {

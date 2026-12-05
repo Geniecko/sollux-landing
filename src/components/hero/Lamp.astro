@@ -18,9 +18,11 @@ type Props = {
   left: string;
   top: string;
   width: string;
+  sizes: string;
 };
 
-const { image, diffuserMask, diffuserShape, left, top, width } = Astro.props;
+const { image, diffuserMask, diffuserShape, left, top, width, sizes } =
+  Astro.props;
 const { cx, cy, rx, ry, angle } = diffuserShape;
 
 const percent = (value: number, of: number) => `${(value / of) * 100}%`;
@@ -40,6 +42,8 @@ const maskStyle = { "mask-image": `url(${diffuserMask.src})` };
       src={image}
       alt=""
       formats={["avif", "webp"]}
+      widths={[1 / 3, 2 / 3, 1].map((share) => Math.round(image.width * share))}
+      sizes={sizes}
       priority
       class="block h-auto w-full"
     />

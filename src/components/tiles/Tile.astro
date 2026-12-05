@@ -8,16 +8,26 @@ type Props = {
   href: string;
   text: "white" | "ink";
   size: "narrow" | "wide";
+  scrim?: boolean;
   class?: string;
 };
 
-const { eyebrow, title, cta, href, text, size, class: className } = Astro.props;
+const {
+  eyebrow,
+  title,
+  cta,
+  href,
+  text,
+  size,
+  scrim = false,
+  class: className,
+} = Astro.props;
 ---
 
 <article
   class:list={[
     "group/tile relative isolate hover:**:data-hover-layer:opacity-100 flex h-120 flex-col justify-end overflow-hidden rounded-3xl md:aspect-936/518 md:h-auto",
-    size === "narrow" && "lg:aspect-648/518",
+    size === "narrow" && "xl:aspect-648/518",
     text === "white" ? "text-white" : "text-ink",
     className,
   ]}
@@ -28,6 +38,12 @@ const { eyebrow, title, cta, href, text, size, class: className } = Astro.props;
   >
     <slot />
   </div>
+  {scrim && (
+    <div
+      aria-hidden="true"
+      class="absolute inset-0 -z-10 bg-linear-to-t from-ink/50 from-45% to-transparent to-85%"
+    />
+  )}
   <div class="flex flex-col items-start gap-6 p-6 md:p-12">
     <div class="flex flex-col gap-3">
       <p class="text-subtitle">{eyebrow}</p>

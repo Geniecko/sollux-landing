@@ -1,0 +1,104 @@
+---
+import { getImage } from "astro:assets";
+import interior from "../../assets/hero_baner2.png";
+import logo from "../../assets/logo_sollux_stopka.svg?url&no-inline";
+
+type Props = { title: string; description: string };
+
+const { title, description } = Astro.props;
+
+const site = Astro.site;
+if (!site)
+  throw new Error(
+    "Set `site` in astro.config.mjs: SEO tags need absolute URLs.",
+  );
+
+const absolute = (path: string) => new URL(path, site).href;
+const canonical = absolute(Astro.url.pathname);
+
+const ogImage = await getImage({
+  src: interior,
+  width: 1200,
+  height: 630,
+  fit: "cover",
+  format: "jpg",
+});
+const ogImageAlt = "Przedpokój oświetlony lampami sufitowymi SOLLUX";
+
+const organizationId = absolute("/#organization");
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": organizationId,
+      name: "SOLLUX",
+      legalName: "Sollux Lighting Sp. z o.o.",
+      url: absolute("/"),
+      logo: absolute(logo),
+      email: "sklep@sollux.pl",
+      telephone: "+48668806323",
+      taxID: "6070082443",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Władysława Łokietka 35",
+        postalCode: "64-840",
+        addressLocality: "Budzyń",
+        addressCountry: "PL",
+      },
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "customer service",
+        telephone: "+48668806323",
+        email: "sklep@sollux.pl",
+        availableLanguage: "pl",
+        hoursAvailable: {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          opens: "07:00",
+          closes: "15:00",
+        },
+      },
+    },
+    {
+      "@type": "WebSite",
+      "@id": absolute("/#website"),
+      name: "SOLLUX",
+      url: absolute("/"),
+      inLanguage: "pl",
+      publisher: { "@id": organizationId },
+      // The search form submits a GET with `q` to the page itself.
+      potentialAction: {
+        "@type": "SearchAction",
+        target: {
+          "@type": "EntryPoint",
+          urlTemplate: `${absolute("/")}?q={search_term_string}`,
+        },
+        "query-input": "required name=search_term_string",
+      },
+    },
+  ],
+};
+---
+
+<link rel="canonical" href={canonical} />
+<link rel="sitemap" href="/sitemap-index.xml" />
+
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="pl_PL" />
+<meta property="og:site_name" content="SOLLUX" />
+<meta property="og:url" content={canonical} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={absolute(ogImage.src)} />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content={String(ogImage.attributes.width)} />
+<meta property="og:image:height" content={String(ogImage.attributes.height)} />
+<meta property="og:image:alt" content={ogImageAlt} />
+<meta name="twitter:card" content="summary_large_image" />
+
+<script
+  is:inline
+  type="application/ld+json"
+  set:html={JSON.stringify(structuredData)}
+/>

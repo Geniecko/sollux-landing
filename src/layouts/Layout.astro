@@ -1,5 +1,6 @@
 ---
 import { Font } from "astro:assets";
+import Seo from "../components/seo/Seo.astro";
 import "../styles/global.css";
 
 const title =
@@ -17,6 +18,7 @@ const description =
     <meta name="description" content={description} />
     <meta name="theme-color" content="#101011" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <Seo title={title} description={description} />
     <Font cssVariable="--font-red-hat-display" preload />
   </head>
   <body class="font-sans antialiased">
@@ -27,7 +29,7 @@ const description =
       Przejdź do treści
     </a>
     <slot name="header" />
-    <main id="main">
+    <main id="main" tabindex="-1" class="focus:outline-none">
       <slot />
     </main>
     <slot name="footer" />

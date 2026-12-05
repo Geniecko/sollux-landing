@@ -38,7 +38,7 @@ Plan budowy landingu SOLLUX w Astro (SSG) + Tailwind CSS 4, uzgodniony na sesji 
   | `accent`            | `#F2BF25` | CTA, aktywny segment Paska postępu                     |
   | `line`              | `#E7E7E7` | obramowania, linie, ikony strzałek; `line/50` w pasku  |
   | `ink-hover`         | `#4A4A4A` | hover czarnego przycisku (z briefu)                    |
-  | `tile-configurator` | `#72A3F3` |                                                        |
+  | `tile-configurator` | `#5072AA` | Figma `#72A3F3`, przyciemniony dla kontrastu (#9)      |
   | `tile-catalog`      | `#FDF8EB` |                                                        |
   | `tile-smart`        | `#E8E4DF` |                                                        |
   | `configurator-ring` | `#C7DCFF` |                                                        |
@@ -83,8 +83,9 @@ Plan budowy landingu SOLLUX w Astro (SSG) + Tailwind CSS 4, uzgodniony na sesji 
   - `md`–`lg` 3 kolumny (3 + 2);
   - poniżej `md` 1 kolumna w układzie poziomym: ikona po lewej, tytuł i podpis po prawej.
 - **Kafelki:**
-  - od `lg` asymetryczna siatka z designu (648 / 936, w drugim rzędzie odwrócona). Wysokość wynika z szerokości (proporcje z Figmy), a pozycje warstw Mockupu liczymy w procentach Kafelka, więc całość skaluje się razem;
-  - poniżej `lg` 1 kolumna: od `md` proporcja 936:518, poniżej `md` stała wysokość ok. 480 px z Mockupem w górnej części i tekstem na dole.
+  - od `xl` asymetryczna siatka z designu (648 / 936, w drugim rzędzie odwrócona). Wysokość wynika z szerokości (proporcje z Figmy), a pozycje warstw Mockupu liczymy w procentach Kafelka, więc całość skaluje się razem;
+  - poniżej `xl` 1 kolumna: od `md` proporcja 936:518, poniżej `md` stała wysokość ok. 480 px z Mockupem w górnej części i tekstem na dole.
+  - Siatka startowała od `lg`, ale przy 1024–1279 px Kafelki są tak wąskie, że tekst wchodził na Mockupy (iPad, telefon, pierścień) i tracił kontrast. Przeniesiona na `xl` w #9.
 - **Sekcja shader:** od `lg` wysokość proporcjonalna do 1920 × 835, ale nie mniejsza niż 640 px; poniżej `lg` `min-height` ok. 560 px. Tekst zawsze wyśrodkowany w obu osiach.
 - **Stopka:**
   - poniżej `md` kolumny linków to akordeon na `<details>` / `<summary>` (bez JS), logo i social media na górze;
@@ -99,6 +100,8 @@ Plan budowy landingu SOLLUX w Astro (SSG) + Tailwind CSS 4, uzgodniony na sesji 
 - **Hover:**
   - Nagłówek: włącza go hover całego Nagłówka, tylko przy `@media (hover: hover)`, albo widoczny focus w Nagłówku (`:has(:focus-visible)`, zawsze). Nie `:focus-within`: stuknięty link i hamburger po zamknięciu menu zostają z focusem, więc na dotyku pasek zostałby biały;
   - Kafelek: Mockup skaluje się jako całość, razem z Gradientami wygaszającymi; tło i tekst Kafelka stoją. Działa tylko przy `(hover: hover)`.
+  - Żółty przycisk: jaśnieje jak czarny, przez warstwę `white/20` z `opacity`, 200 ms ease-in-out, na hover samego przycisku. Brief go nie opisuje; dodany w #9, żeby każdy przycisk reagował na kursor.
+  - Linki tekstowe (Menu w Nagłówku i w panelu mobilnym, kolumny Stopki, telefon i e-mail): podkreślenie na hover, bez animacji. Dodane w #9, bo wcześniej link nie różnił się od tekstu.
 - **Wydajność skalowania Mockupu:** warstwa Mockupu musi być osobną warstwą kompozytora. Obrazy dostają rozmiary dopasowane do wyświetlania (`astro:assets` z `widths` / `sizes`, z zapasem na `scale(1.1)` i DPR 2). Przed zamknięciem fazy 3 sprawdzamy w panelu Performance, że hover nie wywołuje paintu w każdej klatce, także przy maskach w Kafelku SOLLUX SMART.
 - **Slider:**
   - treść Hero jest wspólna dla Slajdów;
@@ -121,8 +124,10 @@ Plan budowy landingu SOLLUX w Astro (SSG) + Tailwind CSS 4, uzgodniony na sesji 
 ### Dostępność (poziom bazowy)
 
 - `lang="pl"`, skip link „Przejdź do treści”, landmarki (`header`, `nav`, `main`, `footer`).
+- `<main>` ma `tabindex="-1"`, więc skip link przenosi do niego focus (nie tylko przewija).
 - Focus ring wszędzie: `outline: 2px solid currentColor; outline-offset: 2px`.
   - Wyjątek: przyciski z wypełnieniem (`Button`) dostają kolor pierścienia dobrany tak, żeby był widoczny na tle, na którym stoją, bo `currentColor` to kolor tekstu na wypełnieniu. Czarny przycisk ma pierścień `ink` (biały zniknąłby na jasnych Kafelkach), żółty ma `accent` (ciemny `body` ginąłby na Hero i w Sekcji shader).
+  - Wyjątek: strzałki i segmenty Paska postępu leżą na Slajdach, które bywają jasne i ciemne, więc żaden pojedynczy kolor nie daje 3:1 na obu. Mają dwukolorowy pierścień (utility `focus-ring-two-tone`): biały obrys i ciemny `ink` w szczelinie między obrysem a elementem.
 - Slider:
   - `role="region"` z `aria-roledescription="karuzela"` i etykietą;
   - `aria-live="off"`, bo zmienia się sam;
@@ -131,6 +136,16 @@ Plan budowy landingu SOLLUX w Astro (SSG) + Tailwind CSS 4, uzgodniony na sesji 
   - Lampy, Mockupy i zdjęcie THORO są dekoracyjne obok tekstu, więc mają `alt=""`;
   - logotypy płatności, dostaw i nagród oraz flagi mają `alt` z nazwą;
   - przyciski z samą ikoną mają `aria-label`.
+- Cele dotyku co najmniej 24 px albo z odstępem (WCAG 2.5.8): telefon i e-mail w pasku dolnym Stopki dzielą wiersze odstępem 12 px.
+- **Kontrast tekstu na obrazach i gradientach** (audyt #9). axe nie ocenia tekstu na obrazach, więc mierzymy go sami: zrzut strony z ukrytym tekstem, najsłabszy piksel tła pod każdą linią tekstu, przy 360–2560 px i na obu Slajdach. Decyzje właściciela:
+  - **Hero:** Scrim pod wspólną treścią (od `lg` z lewej, poniżej `lg` od dołu), `ink` 50%. Bez niego nadtytuł i tytuł miały 1.5–3:1: na Slajdzie 1 jasny gradient i Lampa, na Slajdzie 2 szafa i drewno, na mobile biały tytuł na białej szafie. Teraz najsłabszy piksel ma 5.5:1 (nadtytuł) i 5.0:1 (tytuł). 45% dawało tylko 4.8:1, więc zostawiony zapas.
+  - **Kafelek Konfigurator:** tło `#72A3F3` → `#5072AA`. Biały tekst miał 2.55:1, za mało nawet dla dużego tytułu (3:1), a nadtytuł na mobile (18 px) potrzebuje 4.5:1. Ten sam odcień przyciemniony do 4.85:1 zachowuje biały tekst i charakter Kafelka; ciemny tekst zmieniłby go bardziej, a Scrim na jednolitym kolorze wyglądałby jak błąd. Gradienty wygaszające korzystają z tokena, więc idą za tłem.
+  - **Kafelek THORO:** Scrim od dołu (`ink` 50% do 45% wysokości, zanik do 85%). Biały tekst leżał na jasnej ścianie zdjęcia, 1.5:1; teraz co najmniej 4.6:1.
+  - **Badge Trustmate:** tło `ink/40` → `ink/50`. „Uwielbiany przez klientów” (13 px) miał 4.0:1 na jasnym dole Slajdu 1; teraz 5.2:1.
+  - **Podpis Sekcji shader:** `line` → `white`. Przy 360 px jasne smugi shadera dawały 4.1:1; teraz 5.3:1.
+- **Świadome wyjątki od AA:**
+  - Nagłówek na Slajdzie 1: wyszukiwarka (4.3:1) i „Stwórz swoją lampę” (4.2:1) przy prawej, jaśniejszej części gradientu. Właściciel nie wybrał cienia u góry Slajdu 1, bo tło Slajdu 1 jest tymczasowe; wraca przy wymianie tła na docelowe.
+  - Tytuł Kafelka SOLLUX SMART przy 1280 px: najsłabszy piksel 2.95:1 (próg 3:1) to cienka krawędź telefonu za ogonkiem „ę”. Reszta tła jest jasna, a tekst przecina telefon także w Figmie przy 1920.
 
 ### Jakość
 
@@ -141,6 +156,8 @@ Plan budowy landingu SOLLUX w Astro (SSG) + Tailwind CSS 4, uzgodniony na sesji 
   - przed zrzutem emulujemy `prefers-reduced-motion: reduce` (stoi Slider i shader);
   - diff służy do sprawdzenia lokalnie i nie trafia do PR. Próg ok. 3% jest orientacyjny i nie blokuje: rozstrzyga przegląd wzrokowy, bo renderowanie fontów zawsze trochę się różni.
 - **Domknięcie:** Lighthouse ≥ 95 we wszystkich kategoriach (na `astro preview`) i audyt axe.
+- **Audyt axe (Playwright, lokalnie, nie w CI):** `npm run a11y` przy 360, 768, 1024, 1280 i 1920 px, na Slajdzie 1, Slajdzie 2 i z otwartym menu mobilnym; reguły WCAG 2.2 A/AA i best practices. Kończy się błędem przy każdym naruszeniu.
+- **Lighthouse (lokalnie, nie w CI):** `npm run lighthouse`, profil mobile i desktop na `astro preview`; kończy się błędem, gdy kategoria ma mniej niż 95.
 
 ### Workflow
 
@@ -151,12 +168,12 @@ Plan budowy landingu SOLLUX w Astro (SSG) + Tailwind CSS 4, uzgodniony na sesji 
 
 Każda ma swój krok w planie i przed nim wraca do właściciela projektu.
 
-| Decyzja                                 | Kiedy                     | Stan na dziś                                                                                                                                                                                                                                                                                                                             |
-| --------------------------------------- | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Rodzaj animacji Lamp                    | rozstrzygnięte w #7       | Wejście raz po załadowaniu, lewitowanie, losowe zapalanie dyfuzorów i zapalanie na hover. Szczegóły i wyjątek od limitu 500–800 ms w `docs/brief.md`, sekcja 03.                                                                                                                                                                         |
-| Przyciemnienie górnej krawędzi Slajdu 2 | rozstrzygnięte w S4 (#4)  | Pomiar bez przyciemnienia: białe Menu i logo ok. 2.0:1. Proponowane 35% → 0 dawało ok. 3.5:1, za mało. Zaakceptowane: czarny 55% → 0 na 200 px u góry Slajdu 2, jako część Slajdu (przenika się razem z nim). Najsłabszy piksel pod Nagłówkiem: 4.8:1 przy 1920 i 1280, 5.2:1 przy 390. Kolor to czysty czarny, bo `ink` daje ok. 4.4:1. |
-| Zakres SEO i meta                       | D1                        | Pewne: `lang="pl"`, polski `title` i `description`, `theme-color`, favicon SVG z litery „S” wyciętej z `logo_sollux.svg`. Do decyzji: Open Graph, sitemap, canonical, dane strukturalne (bez deployu nie ma absolutnych URL-i).                                                                                                          |
-| Docelowe tło Slajdu 1                   | gdy grafik dostarczy plik | Gradient tymczasowy. Wymiana to podmiana jednej warstwy.                                                                                                                                                                                                                                                                                 |
+| Decyzja                                 | Kiedy                     | Stan na dziś                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| --------------------------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Rodzaj animacji Lamp                    | rozstrzygnięte w #7       | Wejście raz po załadowaniu, lewitowanie, losowe zapalanie dyfuzorów i zapalanie na hover. Szczegóły i wyjątek od limitu 500–800 ms w `docs/brief.md`, sekcja 03.                                                                                                                                                                                                                                                                                             |
+| Przyciemnienie górnej krawędzi Slajdu 2 | rozstrzygnięte w S4 (#4)  | Pomiar bez przyciemnienia: białe Menu i logo ok. 2.0:1. Proponowane 35% → 0 dawało ok. 3.5:1, za mało. Zaakceptowane: czarny 55% → 0 na 200 px u góry Slajdu 2, jako część Slajdu (przenika się razem z nim). Najsłabszy piksel pod Nagłówkiem: 4.8:1 przy 1920 i 1280, 5.2:1 przy 390. Kolor to czysty czarny, bo `ink` daje ok. 4.4:1.                                                                                                                     |
+| Zakres SEO i meta                       | rozstrzygnięte w #9       | Wszystko: `lang="pl"`, `title`, `description`, `theme-color`, favicon, a do tego canonical, Open Graph (z obrazem 1200 × 630 ze Slajdu 2) i karta Twittera, `sitemap-index.xml` (`@astrojs/sitemap`) z `robots.txt` oraz JSON-LD: `Organization` z danymi ze Stopki i `WebSite` z `SearchAction` wyszukiwarki. Bez deployu, ale z docelową domeną `https://sollux.pl` jako `site` w `astro.config.mjs`. `sameAs` pominięte, bo linki social media to atrapy. |
+| Docelowe tło Slajdu 1                   | gdy grafik dostarczy plik | Gradient tymczasowy. Wymiana to podmiana jednej warstwy.                                                                                                                                                                                                                                                                                                                                                                                                     |
 
 ## Struktura katalogów
 

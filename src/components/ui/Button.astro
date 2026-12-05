@@ -20,22 +20,28 @@ const variants: Record<Variant, string> = {
   accent: "bg-accent text-body focus-visible:outline-accent",
   ink: "bg-ink text-white focus-visible:outline-ink",
 };
+
+const hoverLayers: Record<Variant, string> = {
+  accent: "bg-white/20",
+  ink: "bg-ink-hover",
+};
 ---
 
 <Tag
   class:list={[
-    "text-button relative isolate inline-flex items-center justify-center rounded-full px-6 py-4 whitespace-nowrap",
+    "group/button text-button relative isolate inline-flex items-center justify-center rounded-full px-6 py-4 whitespace-nowrap",
     variants[variant],
     className,
   ]}
   {...elementAttrs}
 >
-  {variant === "ink" && (
-    <span
-      data-hover-layer
-      aria-hidden="true"
-      class="absolute inset-0 -z-10 rounded-[inherit] bg-ink-hover opacity-0 transition-opacity duration-200 ease-in-out"
-    />
-  )}
+  <span
+    data-hover-layer
+    aria-hidden="true"
+    class:list={[
+      "absolute inset-0 -z-10 rounded-[inherit] opacity-0 transition-opacity duration-200 ease-in-out group-hover/button:opacity-100",
+      hoverLayers[variant],
+    ]}
+  ></span>
   <slot />
 </Tag>

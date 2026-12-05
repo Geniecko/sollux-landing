@@ -8,7 +8,7 @@
   --color-accent: #f2bf25;
   --color-line: #e7e7e7;
   --color-ink-hover: #4a4a4a;
-  --color-tile-configurator: #72a3f3;
+  --color-tile-configurator: #5072aa;
   --color-tile-catalog: #fdf8eb;
   --color-tile-smart: #e8e4df;
   --color-configurator-ring: #c7dcff;
@@ -54,6 +54,14 @@
   --text-fine: 0.75rem;
   --text-fine--line-height: 1.1;
   --text-fine--font-weight: 500;
+}
+
+/* For controls over the Slides, whose backdrop runs from light to dark: one of the two rings always stands out (docs/plan.md, "Dostępność"). */
+@utility focus-ring-two-tone {
+  &:focus-visible {
+    outline-color: var(--color-white);
+    box-shadow: 0 0 0 2px var(--color-ink);
+  }
 }
 
 @layer base {

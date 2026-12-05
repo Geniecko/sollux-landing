@@ -7,7 +7,7 @@ import Tile from "./Tile.astro";
 
 const rows = [
   {
-    columns: "lg:grid-cols-[648fr_936fr]",
+    columns: "xl:grid-cols-[648fr_936fr]",
     tiles: [
       {
         Mockup: ThoroMockup,
@@ -17,6 +17,7 @@ const rows = [
         text: "white",
         size: "narrow",
         background: "bg-ink",
+        scrim: true,
       },
       {
         Mockup: ConfiguratorMockup,
@@ -30,7 +31,7 @@ const rows = [
     ],
   },
   {
-    columns: "lg:grid-cols-[936fr_648fr]",
+    columns: "xl:grid-cols-[936fr_648fr]",
     tiles: [
       {
         Mockup: CatalogMockup,

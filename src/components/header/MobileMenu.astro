@@ -33,7 +33,10 @@ const { id, links } = Astro.props;
         <ul>
           {links.map(({ label }) => (
             <li>
-              <a href="#" class="text-subtitle block py-3">
+              <a
+                href="#"
+                class="text-subtitle block py-3 underline-offset-4 hover:underline"
+              >
                 {label}
               </a>
             </li>
