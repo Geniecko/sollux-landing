@@ -1,3 +1,5 @@
+export type PauseReason = "hover" | "focus" | "hidden";
+
 export type SliderOptions = {
   count: number;
   autoplay: boolean;
@@ -12,8 +14,8 @@ export type Slider = {
   next(): void;
   prev(): void;
   goTo(index: number): void;
-  pause(reason: string): void;
-  resume(reason: string): void;
+  pause(reason: PauseReason): void;
+  resume(reason: PauseReason): void;
 };
 
 export function createSlider({
@@ -27,7 +29,7 @@ export function createSlider({
   let timer: ReturnType<typeof setTimeout> | undefined;
   let remaining = interval;
   let startedAt = 0;
-  const pauses = new Set<string>();
+  const pauses = new Set<PauseReason>();
 
   const playing = () => autoplay && pauses.size === 0;
 

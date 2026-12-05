@@ -1,20 +1,28 @@
+import { prefersReducedMotion } from "../../utils/motion";
+
 const EASE = "cubic-bezier(0.4, 0, 0.2, 1)";
 
 const between = (min: number, max: number) => min + Math.random() * (max - min);
 const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
 
+// Web Animations rather than CSS: the entrance waits for the PNGs to decode, and both movements add up on one transform.
 export function initLamps(lamps: HTMLElement[]): void {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (prefersReducedMotion()) return;
+
+  const entrances = lamps.flatMap(enter);
+  entrances.forEach((animation) => animation.pause());
+  const images = lamps.flatMap((lamp) => [...lamp.querySelectorAll("img")]);
+  void Promise.allSettled(images.map((image) => image.decode())).then(() =>
+    entrances.forEach((animation) => animation.play()),
+  );
 
   lamps.forEach((lamp, i) => {
-    enter(lamp, i);
     levitate(lamp, i);
-    const light = lamp.querySelector<HTMLElement>("[data-lamp-light]");
-    if (light) void glowAtRandom(light);
+    const light = lamp.querySelector<HTMLElement>("[data-diffuser-light]");
+    if (light) void lightDiffuserAtRandom(light);
   });
 }
 
-// Both movements add to the Lamp's transform, so the entrance and the levitation run together.
 function enter(lamp: HTMLElement, i: number) {
   const timing: KeyframeAnimationOptions = {
     duration: 700,
@@ -22,11 +30,13 @@ function enter(lamp: HTMLElement, i: number) {
     easing: EASE,
     fill: "backwards",
   };
-  lamp.animate({ opacity: [0, 1] }, timing);
-  lamp.animate(
-    { transform: ["translateY(24px)", "translateY(0)"] },
-    { ...timing, composite: "add" },
-  );
+  return [
+    lamp.animate({ opacity: [0, 1] }, timing),
+    lamp.animate(
+      { transform: ["translateY(24px)", "translateY(0)"] },
+      { ...timing, composite: "add" },
+    ),
+  ];
 }
 
 function levitate(lamp: HTMLElement, i: number) {
@@ -42,7 +52,7 @@ function levitate(lamp: HTMLElement, i: number) {
   );
 }
 
-async function glowAtRandom(light: HTMLElement) {
+async function lightDiffuserAtRandom(light: HTMLElement) {
   const fade = (from: number, to: number, duration: number) =>
     light.animate(
       { opacity: [from, to] },

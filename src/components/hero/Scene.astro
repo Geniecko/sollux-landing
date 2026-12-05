@@ -14,28 +14,28 @@ const { class: className, ...attrs } = Astro.props;
 
 // Top-left corner of each PNG in the 1920 × 1080 Scene, fitted to the design render at native size.
 // The lamp table in docs/design/README.md measures the visible lamp, without the PNGs' transparent margins.
-// Each Dyfuzor's ellipse is fitted to the edge of the disc in its PNG (see docs/design/README.md).
+// Each Dyfuzor's shape is fitted to the edge of the disc in its PNG.
 const lamps = [
   {
     image: lamp1,
     x: 761,
     y: 86,
-    diffuser: diffuser1,
-    glow: { cx: 222.6, cy: 275, a: 54.9, b: 107.9, angle: 58.4 },
+    diffuserMask: diffuser1,
+    diffuserShape: { cx: 222.6, cy: 275, rx: 54.9, ry: 107.9, angle: 58.4 },
   },
   {
     image: lamp3,
     x: 419,
     y: 435,
-    diffuser: diffuser3,
-    glow: { cx: 257.1, cy: 263.3, a: 44.7, b: 114.6, angle: 59.6 },
+    diffuserMask: diffuser3,
+    diffuserShape: { cx: 257.1, cy: 263.3, rx: 44.7, ry: 114.6, angle: 59.6 },
   },
   {
     image: lamp2,
     x: 1076,
     y: 332,
-    diffuser: diffuser2,
-    glow: { cx: 94.8, cy: 344.5, a: 72.4, b: 36.4, angle: 34.8 },
+    diffuserMask: diffuser2,
+    diffuserShape: { cx: 94.8, cy: 344.5, rx: 72.4, ry: 36.4, angle: 34.8 },
   },
 ];
 
@@ -47,11 +47,11 @@ const percent = (value: number, of: number) => `${(value / of) * 100}%`;
 <div class:list={["slide-1", className]} {...attrs}>
   <div class="slide-1-background absolute inset-0"></div>
   <div class="scene absolute aspect-video">
-    {lamps.map(({ image, x, y, diffuser, glow }) => (
+    {lamps.map(({ image, x, y, diffuserMask, diffuserShape }) => (
       <Lamp
         image={image}
-        diffuser={diffuser}
-        glow={glow}
+        diffuserMask={diffuserMask}
+        diffuserShape={diffuserShape}
         left={percent(x, SCENE_WIDTH)}
         top={percent(y, SCENE_HEIGHT)}
         width={percent(image.width, SCENE_WIDTH)}

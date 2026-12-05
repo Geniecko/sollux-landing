@@ -1,5 +1,6 @@
 import { createSlider } from "./slider";
 import { initSwipe } from "./swipe";
+import { prefersReducedMotion } from "../../utils/motion";
 
 const INTERVAL = 3000;
 
@@ -8,7 +9,7 @@ export function initHeroSlider(root: HTMLElement): void {
   const segments = [
     ...root.querySelectorAll<HTMLButtonElement>("[data-progress-segment]"),
   ];
-  const autoplay = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const autoplay = !prefersReducedMotion();
   let fill: Animation | undefined;
 
   const slider = createSlider({
@@ -76,4 +77,5 @@ export function initHeroSlider(root: HTMLElement): void {
     if (document.hidden) slider.pause("hidden");
     else slider.resume("hidden");
   });
+  if (document.hidden) slider.pause("hidden");
 }
