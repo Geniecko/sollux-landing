@@ -55,24 +55,14 @@ export function initHeroSlider(root: HTMLElement): void {
   });
   initSwipe(root, "(width < 48rem)", (direction) => slider[direction]());
 
-  // Touch also fires pointerenter, but never a matching pointerleave until the next tap elsewhere.
-  root.addEventListener("pointerenter", (event) => {
-    if (event.pointerType === "mouse") slider.pause("hover");
+  root.addEventListener("pointerdown", (event) => {
+    if (event.pointerType === "mouse" && event.button === 0)
+      slider.pause("press");
   });
-  root.addEventListener("pointerleave", (event) => {
-    if (event.pointerType === "mouse") slider.resume("hover");
-  });
-  // Only keyboard focus pauses: a tapped button keeps focus, which would stop autoplay for good on touch screens.
-  root.addEventListener("focusin", (event) => {
-    const target = event.target;
-    if (target instanceof Element && target.matches(":focus-visible"))
-      slider.pause("focus");
-  });
-  root.addEventListener("focusout", (event) => {
-    const next = event.relatedTarget;
-    if (next instanceof Node && root.contains(next)) return;
-    slider.resume("focus");
-  });
+  // The button can be released outside the Hero, so listen on the window.
+  window.addEventListener("pointerup", () => slider.resume("press"));
+  window.addEventListener("pointercancel", () => slider.resume("press"));
+  window.addEventListener("blur", () => slider.resume("press"));
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) slider.pause("hidden");
     else slider.resume("hidden");

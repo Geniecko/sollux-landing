@@ -88,11 +88,11 @@ test("a pause stops the countdown and resuming finishes the time left", () => {
   const slider = createSlider({ count: 2, autoplay: true });
 
   vi.advanceTimersByTime(1000);
-  slider.pause("hover");
+  slider.pause("press");
   vi.advanceTimersByTime(10_000);
   expect(slider.index).toBe(0);
 
-  slider.resume("hover");
+  slider.resume("press");
   vi.advanceTimersByTime(1999);
   expect(slider.index).toBe(0);
   vi.advanceTimersByTime(1);
@@ -102,13 +102,13 @@ test("a pause stops the countdown and resuming finishes the time left", () => {
 test("autoplay comes back only once every reason to pause is gone", () => {
   const slider = createSlider({ count: 2, autoplay: true });
 
-  slider.pause("hover");
-  slider.pause("focus");
-  slider.resume("hover");
+  slider.pause("press");
+  slider.pause("hidden");
+  slider.resume("press");
   vi.advanceTimersByTime(10_000);
   expect(slider.index).toBe(0);
 
-  slider.resume("focus");
+  slider.resume("hidden");
   vi.advanceTimersByTime(3000);
   expect(slider.index).toBe(1);
 });
@@ -117,9 +117,9 @@ test("a Slide changed during a pause gets the full 3 s after resuming", () => {
   const slider = createSlider({ count: 3, autoplay: true });
 
   vi.advanceTimersByTime(2500);
-  slider.pause("focus");
+  slider.pause("hidden");
   slider.next();
-  slider.resume("focus");
+  slider.resume("hidden");
   vi.advanceTimersByTime(2999);
   expect(slider.index).toBe(1);
   vi.advanceTimersByTime(1);
@@ -135,9 +135,9 @@ test("the Slider reports when autoplay stops and starts, once per transition", (
   });
 
   expect(slider.playing).toBe(true);
-  slider.pause("hover");
+  slider.pause("press");
   slider.pause("hidden");
-  slider.resume("hover");
+  slider.resume("press");
   expect(slider.playing).toBe(false);
   slider.resume("hidden");
 
@@ -153,8 +153,8 @@ test("without autoplay the Slider never plays", () => {
     onPlayingChange: (playing) => states.push(playing),
   });
 
-  slider.pause("hover");
-  slider.resume("hover");
+  slider.pause("press");
+  slider.resume("press");
 
   expect(slider.playing).toBe(false);
   expect(states).toEqual([]);
