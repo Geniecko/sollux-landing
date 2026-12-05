@@ -12,11 +12,17 @@ import TrustmateBadge from "./TrustmateBadge.astro";
 ---
 
 <section
+  role="region"
+  aria-roledescription="karuzela"
   aria-labelledby="hero-title"
-  class="relative isolate flex min-h-svh flex-col justify-end overflow-hidden pt-20 lg:h-[min(56.25vw,100svh)] lg:min-h-0 lg:justify-center lg:pt-0"
+  data-hero-slider
+  class="relative isolate flex min-h-svh flex-col justify-end overflow-hidden pt-20 max-md:touch-pan-y max-md:touch-pinch-zoom lg:h-[min(56.25vw,100svh)] lg:min-h-0 lg:justify-center lg:pt-0"
 >
-  <div class="absolute inset-0 -z-10">
-    <div class="absolute inset-0">
+  <div aria-live="off" class="absolute inset-0 -z-10">
+    <div data-slide data-active class="slide absolute inset-0">
+      <Scene class="absolute inset-0" />
+    </div>
+    <div data-slide class="slide absolute inset-0">
       <Picture
         src={interior}
         alt=""
@@ -30,13 +36,13 @@ import TrustmateBadge from "./TrustmateBadge.astro";
         class="absolute inset-x-0 top-0 h-50 bg-linear-to-b from-[#000]/55 to-transparent"
       ></div>
     </div>
-    <Scene class="absolute inset-0" />
   </div>
 
-  <!-- Container centres itself with auto margins, which would stop it stretching as a flex item. -->
-  <div>
+  <!-- Container centres itself with auto margins, which would stop it stretching as a flex item.
+       Its box covers Lamps, so only the content's items take the pointer and the Lamps keep their hover. -->
+  <div class="pointer-events-none">
     <Container class="pb-16 md:px-20 md:pb-28 lg:px-34 lg:py-16">
-      <div class="flex flex-col items-start gap-8">
+      <div class="flex flex-col items-start gap-8 *:pointer-events-auto">
         <div class="flex flex-col gap-4 text-white">
           <p class="text-lead">Bestsellery SOLLUX</p>
           <h1 id="hero-title" class="text-hero">
@@ -57,18 +63,53 @@ import TrustmateBadge from "./TrustmateBadge.astro";
       icon={ArrowLeftIcon}
       label="Poprzedni slajd"
       variant="ink-20"
+      data-slider-prev
       class="absolute top-1/2 left-4 -translate-y-1/2 lg:left-18"
     />
     <IconButton
       icon={ArrowRightIcon}
       label="Następny slajd"
       variant="ink-20"
+      data-slider-next
       class="absolute top-1/2 right-4 -translate-y-1/2 lg:right-18"
     />
   </div>
 
   <ProgressBar
     count={2}
-    class="absolute bottom-5.25 left-1/2 -translate-x-1/2"
+    class="absolute bottom-2.75 left-1/2 -translate-x-1/2 md:bottom-5.25"
   />
 </section>
+
+<style>
+  /* The incoming Slide fades in on top while the outgoing one stays opaque underneath, so the page never shows through. */
+  .slide {
+    opacity: 0;
+    transform: scale(1.05);
+    transition:
+      opacity 0s 600ms,
+      transform 0s 600ms;
+  }
+
+  .slide[data-active] {
+    z-index: 1;
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 600ms cubic-bezier(0.4, 0, 0.2, 1),
+      transform 800ms cubic-bezier(0, 0, 0.2, 1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .slide {
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  import { initHeroSlider } from "../../scripts/slider/hero-slider";
+
+  const root = document.querySelector<HTMLElement>("[data-hero-slider]");
+  if (root) initHeroSlider(root);
+</script>
