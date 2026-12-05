@@ -75,8 +75,9 @@ Plan budowy landingu SOLLUX w Astro (SSG) + Tailwind CSS 4, uzgodniony na sesji 
   - Chevrony przy „Lampy”, „Kolory” i „Pomieszczenia” są dekoracyjne, bez dropdownów.
   - Nagłówek leży absolutnie nad Hero i przewija się ze stroną (bez sticky).
 - **Hero:**
-  - od `lg` wysokość `min(56.25vw, 100svh)`, czyli 16:9 i dokładnie 1080 przy 1920 × 1080. Scena 16:9 jest dopasowana jak `cover`, Lampy stoją w procentach Sceny (tabela w `docs/design/README.md`). Treść Hero dostaje boczny padding co najmniej 136 px, żeby nie wchodzić pod strzałki, które stoją 72 px od krawędzi;
-  - poniżej `lg` wysokość co najmniej `100svh` (`min-height`, żeby na niskich ekranach w poziomie treść nie była ucinana), treść zakotwiczona na dole, Scena w górnej części przycięta do obszaru Lamp;
+  - na każdej szerokości wysokość co najmniej `100svh` (`min-height`, żeby na niskich ekranach w poziomie treść nie była ucinana), czyli dokładnie 1080 przy 1920 × 1080;
+  - od `lg` Scena 16:9 jest dopasowana jak `cover`, Lampy stoją w procentach Sceny (tabela w `docs/design/README.md`). Treść Hero dostaje boczny padding co najmniej 136 px, żeby nie wchodzić pod strzałki, które stoją 72 px od krawędzi;
+  - poniżej `lg` treść zakotwiczona na dole, Scena w górnej części przycięta do obszaru Lamp;
   - poniżej `md` bez strzałek: zostaje swipe i klikalny Pasek postępu z powiększonym polem kliknięcia. Badge Trustmate wchodzi pod CTA, w przepływ treści.
 - **Wartości:**
   - od `lg` 5 kolumn;
